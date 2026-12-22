@@ -44,6 +44,7 @@ export default async function handler(req, res) {
   const name = String(body.name || '').trim();
   const email = String(body.email || '').trim().toLowerCase();
   const website = String(body.website || '').trim();
+  const message = String(body.message || '').replace(/\r\n/g, '\n').trim();
   const urgency = String(body.urgency || '').trim();
   const privacyAccepted = body.privacyAccepted === true;
   const turnstileToken = String(body.turnstileToken || '').trim();
@@ -56,6 +57,9 @@ export default async function handler(req, res) {
   }
   if (website.length > 200) {
     return res.status(400).json({ ok: false, field: 'website', error: 'La web o usuario de Instagram es demasiado largo.' });
+  }
+  if (message.length > 1000) {
+    return res.status(400).json({ ok: false, field: 'message', error: 'El mensaje puede tener como máximo 1000 caracteres.' });
   }
   if (!ALLOWED_URGENCIES.has(urgency)) {
     return res.status(400).json({ ok: false, field: 'urgency', error: 'Selecciona en qué podemos ayudarte.' });
@@ -114,6 +118,7 @@ export default async function handler(req, res) {
         <tr><td style="padding: 8px 0; color: #5C5E64; width: 140px;">Nombre</td><td style="padding: 8px 0; font-weight: 600;">${escapeHtml(name)}</td></tr>
         <tr><td style="padding: 8px 0; color: #5C5E64;">Email</td><td style="padding: 8px 0;"><a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a></td></tr>
         <tr><td style="padding: 8px 0; color: #5C5E64;">Web / Instagram</td><td style="padding: 8px 0;">${escapeHtml(website || 'No indicado')}</td></tr>
+        ${message ? `<tr><td style="padding: 8px 0; color: #5C5E64; vertical-align: top;">Proyecto</td><td style="padding: 8px 0; white-space: pre-wrap;">${escapeHtml(message)}</td></tr>` : ''}
         <tr><td style="padding: 8px 0; color: #5C5E64;">Prioridad</td><td style="padding: 8px 0; font-weight: 600; color: #083AFD;">${escapeHtml(urgency)}</td></tr>
         <tr><td style="padding: 8px 0; color: #5C5E64;">RGPD aceptado</td><td style="padding: 8px 0;">Sí</td></tr>
       </table>

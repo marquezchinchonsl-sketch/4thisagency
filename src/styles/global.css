@@ -1183,6 +1183,37 @@ footer.site-footer {
 }
 .legal-section a { color: var(--cobalt); }
 
+
+/* Experiencia por sector */
+.sector-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.sector-card { background: var(--white); border: 1px solid var(--border); border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 10px; }
+.sector-num { font-size: 13px; font-weight: 700; color: var(--cobalt); }
+.sector-tag { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.sector-title { font-size: 21px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.2; color: var(--ink); margin-top: 4px; }
+.sector-desc { font-size: 15px; color: var(--muted); line-height: 1.55; flex: 1; }
+.chip-row { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; padding-top: 16px; border-top: 1px solid var(--border); }
+.chip { background: var(--bg); color: var(--ink); font-size: 12px; font-weight: 500; padding: 6px 11px; border-radius: 999px; }
+
+/* Cómo empezamos */
+.steps-strip { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); background: var(--white); border: 1px solid var(--border); border-radius: 22px; overflow: hidden; }
+.step-item { padding: 28px 30px; display: flex; flex-direction: column; gap: 8px; }
+.step-item + .step-item { border-left: 1px solid var(--border); }
+.step-num { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; background: var(--cobalt); color: var(--white); font-size: 12px; font-weight: 700; }
+.step-title { font-size: 19px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); margin-top: 6px; }
+.step-desc { font-size: 15px; color: var(--muted); line-height: 1.55; }
+
+.field-group textarea { width: 100%; background: var(--dark); border: 1px solid var(--dark-line); border-radius: 12px; padding: 13px 15px; color: var(--white); font-family: inherit; font-size: 14px; line-height: 1.5; outline: none; resize: vertical; min-height: 72px; }
+.field-group textarea:focus { border-color: var(--blue-dark); }
+.field-group textarea::placeholder, .field-group input::placeholder { color: #8E929B; }
+
+@media (max-width: 960px) {
+  .sector-grid { grid-template-columns: 1fr; gap: 14px; }
+  .sector-card { padding: 22px; }
+  .steps-strip { grid-template-columns: 1fr; }
+  .step-item { padding: 22px; }
+  .step-item + .step-item { border-left: none; border-top: 1px solid var(--border); }
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
