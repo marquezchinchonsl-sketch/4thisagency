@@ -6,8 +6,8 @@ import SiteFooter from '../components/SiteFooter.astro';
 const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
 ---
 <BaseLayout
-  title="4THIS — Agencia de marketing y comunicación especializada en IA y automatizaciones"
-  description="Somos 4THIS: agencia de marketing y comunicación en Madrid especializada en IA y automatizaciones. Ideas humanas, sistemas propios y cero humo de agencia."
+  title="4THIS · Agencia de marketing y comunicación especializada en IA y automatizaciones"
+  description="Somos 4THIS, una agencia de marketing y comunicación en Madrid especializada en IA y automatizaciones. Estrategia, creatividad y sistemas propios para hacer crecer tu marca."
   canonicalPath="/"
 >
   <SiteHeader isHome={true} />
@@ -20,15 +20,15 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
           <div>
             <span class="kicker">MARKETING Y COMUNICACIÓN · IA Y AUTOMATIZACIONES · MADRID</span>
             <h1 class="hero-h1">
-              Hacemos marketing con <span class="serif-it cobalt">cabeza</span><br />
-              y automatizamos lo que da <span class="serif-it cobalt">pereza.</span>
+              Marketing y comunicación para <span class="serif-it cobalt">crecer.</span><br />
+              IA y automatización de procesos para <span class="serif-it cobalt">escalarlo.</span>
             </h1>
             <div class="hero-sub-row">
               <p class="hero-sub">
-                Somos 4THIS: una agencia de marketing y comunicación en Madrid especializada en IA y automatizaciones. Ideas humanas, sistemas propios y cero reuniones para hablar de otra reunión.
+                Somos 4THIS, una agencia de marketing y comunicación en Madrid especializada en IA y automatizaciones. Unimos criterio creativo y sistemas propios para que tu marca crezca con orden y constancia.
               </p>
               <div class="hero-ctas">
-                <a class="btn-primary" href="#contacto">Cuéntanos qué te quita el sueño</a>
+                <a class="btn-primary" href="#contacto">Hablemos de tu proyecto</a>
                 <a class="btn-link" href="#como-trabajamos">Ver cómo trabajamos</a>
               </div>
             </div>
@@ -68,31 +68,31 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
             <div class="ai-pulse-bar" aria-hidden="true"><div class="ai-pulse-fill"></div></div>
             <div class="ai-status-toast" id="aiToast" role="status" aria-live="polite">
               <span class="dot-blue" aria-hidden="true"></span>
-              <span id="aiToastText">Flujo IA activo · limpiando…</span>
+              <span id="aiToastText">Flujo IA activo · ordenando piezas…</span>
             </div>
 
             <div class="clean-stamp" id="cleanStamp" aria-live="polite">
               <span aria-hidden="true">✓</span>
-              <span>0% pereza · Listo para publicar</span>
+              <span>Flujo completado · Listo para publicar</span>
             </div>
 
-            <!-- 3 tarjetas odiosas de agencia tradicional -->
+            <!-- 3 tareas operativas antes del flujo -->
             <div class="chaos-card chaos-1" id="chaos1">
-              <span class="chaos-tag">Tarea manual</span>
-              <div class="chaos-title">Excel del lunes</div>
-              <div class="chaos-meta">09:14 · copiando datos a mano</div>
+              <span class="chaos-tag">Tarea repetitiva</span>
+              <div class="chaos-title">Informes manuales</div>
+              <div class="chaos-meta">Datos dispersos cada lunes</div>
             </div>
 
             <div class="chaos-card chaos-2" id="chaos2">
-              <span class="chaos-tag">Humo clásico</span>
-              <div class="chaos-title">PDF de 80 páginas</div>
-              <div class="chaos-meta">Nadie lo vuelve a abrir</div>
+              <span class="chaos-tag">Planificación</span>
+              <div class="chaos-title">Calendario sin orden</div>
+              <div class="chaos-meta">Entregas y fechas por coordinar</div>
             </div>
 
             <div class="chaos-card chaos-3" id="chaos3">
-              <span class="chaos-tag">Bucle infinito</span>
-              <div class="chaos-title">14 correos de cambios</div>
-              <div class="chaos-meta">RE: RE: final_definitivo_v9</div>
+              <span class="chaos-tag">Coordinación</span>
+              <div class="chaos-title">Revisiones por correo</div>
+              <div class="chaos-meta">Múltiples versiones repartidas</div>
             </div>
 
             <!-- Piezas reales limpias de 4THIS que emergen tras pulsar -->
@@ -102,8 +102,8 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
                 <div class="clean-piece-cap"><span>hola! · IG</span><span class="ok">OK</span></div>
               </div>
               <div class="clean-piece">
-                <img src="/assets/ref2-s1.webp" alt="Carrusel real 4THIS" width="540" height="675" loading="lazy" decoding="async" />
-                <div class="clean-piece-cap"><span>Carrusel Ref 2</span><span class="ok">OK</span></div>
+                <img src="/assets/ref2-s1.webp" alt="Carrusel editorial real 4THIS" width="540" height="675" loading="lazy" decoding="async" />
+                <div class="clean-piece-cap"><span>Carrusel editorial</span><span class="ok">OK</span></div>
               </div>
               <div class="clean-piece">
                 <img src="/assets/ref2-s4.webp" alt="Calendario editorial 4THIS" width="540" height="675" loading="lazy" decoding="async" />
@@ -111,25 +111,25 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
               </div>
             </div>
 
-            <!-- Papelera animada -->
+            <!-- Contador de automatizaciones -->
             <div class="trash-bin" id="trashBin" aria-live="polite">
-              <span aria-hidden="true">⌫</span>
-              <span id="trashCount">Papelera · 0</span>
+              <span aria-hidden="true">✓</span>
+              <span id="trashCount">Automatizadas · 0</span>
             </div>
           </div>
 
-          <!-- Botón físico azul cobalto QUITAR PEREZA -->
+          <!-- Botón físico azul cobalto ACTIVAR FLUJO IA -->
           <div class="button-dock">
             <div class="dock-left">
-              <div class="dock-label">Prueba el botón de nuestra mesa</div>
-              <div class="dock-hint" id="dockHint">Pulsa para mandar lo aburrido a la papelera y sacar piezas listas.</div>
+              <div class="dock-label">Prueba cómo trabaja nuestro estudio</div>
+              <div class="dock-hint" id="dockHint">Pulsa para activar el flujo de IA y transformar tareas repetitivas en piezas listas.</div>
             </div>
             <div class="dock-center">
-              <button type="button" class="btn-quitar-pereza" id="btnQuitarPereza">
-                <span id="btnLabel">QUITAR PEREZA</span>
+              <button type="button" class="btn-activar-flujo" id="btnActivarFlujo">
+                <span id="btnLabel">ACTIVAR FLUJO IA</span>
               </button>
               <button type="button" class="btn-reset" id="btnReset">
-                Volver a ver caos
+                Ver de nuevo
               </button>
             </div>
           </div>
@@ -141,82 +141,82 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
     <section class="sec" id="como-trabajamos">
       <div class="container">
         <div class="sec-head">
-          <span class="kicker">SIN RODEOS</span>
+          <span class="kicker">CÓMO TE AYUDAMOS</span>
           <h2 class="sec-h2">
-            Dinos qué te <span class="serif-it cobalt">frena hoy</span><br />
-            y te enseñamos cómo lo <span class="serif-it cobalt">resolvemos.</span>
+            Elige por dónde quieres <span class="serif-it cobalt">empezar</span><br />
+            y te enseñamos cómo lo <span class="serif-it cobalt">trabajamos.</span>
           </h2>
         </div>
 
         <div class="pain-grid">
-          <div class="pain-tabs" role="tablist" aria-label="Dolores habituales">
+          <div class="pain-tabs" role="tablist" aria-label="Objetivos habituales">
             <button type="button" class="pain-tab active" role="tab" aria-selected="true" aria-controls="painPanel" data-pain="0">
               <span class="pain-tab-num">01 · CONTENIDO</span>
-              <span class="pain-tab-title">«Publicamos cuando podemos»</span>
+              <span class="pain-tab-title">«Queremos publicar con más constancia»</span>
             </button>
             <button type="button" class="pain-tab" role="tab" aria-selected="false" aria-controls="painPanel" data-pain="1">
               <span class="pain-tab-num">02 · CAPTACIÓN</span>
-              <span class="pain-tab-title">«Los leads entran y se enfrían»</span>
+              <span class="pain-tab-title">«Queremos convertir mejor los contactos»</span>
             </button>
             <button type="button" class="pain-tab" role="tab" aria-selected="false" aria-controls="painPanel" data-pain="2">
               <span class="pain-tab-num">03 · TIEMPO</span>
-              <span class="pain-tab-title">«Perdemos horas en tareas mecánicas»</span>
+              <span class="pain-tab-title">«Dedicamos demasiadas horas a tareas mecánicas»</span>
             </button>
           </div>
 
           <div class="pain-panel" id="painPanel" role="tabpanel" aria-live="polite">
             <div>
-              <div class="pain-col-label">Lo que pasa hoy</div>
+              <div class="pain-col-label">Situación habitual</div>
               <p class="pain-today" id="painToday">
-                El lunes falta texto, el miércoles falta diseño y el viernes subes cualquier cosa por cumplir.
+                Entre el día a día cuesta mantener un calendario fijo, alinear textos y diseño y sacar piezas que reflejen de verdad el nivel de la marca.
               </p>
             </div>
             <div>
-              <div class="pain-col-label solution">Lo que monta 4THIS</div>
+              <div class="pain-col-label solution">Cómo lo trabajamos en 4THIS</div>
               <p class="pain-4this" id="painSolution">
-                Un sistema editorial completo: estrategia, dirección creativa y flujos de IA propios para salir cada semana con nivel de agencia y sin incendios.
+                Diseñamos un sistema editorial completo que combina estrategia, dirección creativa y flujos propios con IA para publicar cada semana con coherencia y calidad.
               </p>
             </div>
             <div class="pain-footer">
               <span class="result-chip" id="painChip">Marca reconocible + ritmo semanal</span>
-              <a class="btn-link" href="#contacto">Quiero esto en mi marca</a>
+              <a class="btn-link" href="#contacto">Aplicarlo a mi marca</a>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- BLOQUE 3: Contraste con gracia -->
+    <!-- BLOQUE 3: Método 4THIS -->
     <section class="sec" style="padding-top: 24px;">
       <div class="container">
         <div class="sec-head">
-          <span class="kicker">LA DIFERENCIA</span>
+          <span class="kicker">NUESTRA FORMA DE TRABAJAR</span>
           <h2 class="sec-h2">
-            Menos <span class="serif-it cobalt">humo de agencia,</span><br />
-            más trabajo que se <span class="serif-it cobalt">nota.</span>
+            Método claro, criterio creativo<br />
+            y resultados que se <span class="serif-it cobalt">miden.</span>
           </h2>
         </div>
 
         <div class="contrast-wrap">
           <div class="contrast-head">
-            <div class="col-old">Lo que ya conoces (y te aburre)</div>
-            <div class="col-new">Cómo trabajamos en 4THIS</div>
+            <div class="col-old">Qué necesita tu marca</div>
+            <div class="col-new">Cómo lo hacemos en 4THIS</div>
           </div>
           <div class="contrast-row">
-            <div class="contrast-old">Presentaciones de 80 páginas que nadie vuelve a abrir</div>
-            <div class="contrast-new">Planes claros que empiezan a ejecutarse esta semana</div>
+            <div class="contrast-old">Dirección clara desde el inicio</div>
+            <div class="contrast-new">Definimos un plan concreto y accionable para empezar a ejecutar desde la primera semana.</div>
           </div>
           <div class="contrast-row">
-            <div class="contrast-old">«Te lo paso el viernes» (de dentro de tres semanas)</div>
-            <div class="contrast-new">Flujos propios con IA para llegar antes y con más nivel</div>
+            <div class="contrast-old">Agilidad sin perder calidad</div>
+            <div class="contrast-new">Apoyamos la producción en flujos propios con IA para cumplir plazos y cuidar cada detalle.</div>
           </div>
           <div class="contrast-row">
-            <div class="contrast-old">Hablar con un comercial y que luego te lleve cualquiera</div>
-            <div class="contrast-new">Trato directo con quien piensa, diseña y monta tu sistema</div>
+            <div class="contrast-old">Implicación real en el proyecto</div>
+            <div class="contrast-new">Trabajas directamente con el equipo que piensa la estrategia, diseña las piezas y monta cada sistema.</div>
           </div>
           <div class="contrast-row">
-            <div class="contrast-old">IA genérica con textos que huelen a robot desde lejos</div>
-            <div class="contrast-new">Criterio creativo humano con automatización detrás</div>
+            <div class="contrast-old">Tecnología con voz propia</div>
+            <div class="contrast-new">Combinamos criterio creativo humano con automatización detrás para que tu marca suene siempre auténtica.</div>
           </div>
         </div>
       </div>
@@ -227,7 +227,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
       <div class="container">
         <div class="sec-head">
           <span class="kicker">QUÉ HACEMOS</span>
-          <h2 class="sec-h2">Cuatro cosas, bien <span class="serif-it cobalt">hechas.</span></h2>
+          <h2 class="sec-h2">Cuatro áreas para hacer crecer tu <span class="serif-it cobalt">marca.</span></h2>
         </div>
 
         <div class="services-layout">
@@ -236,28 +236,28 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
               <span class="service-num">01</span>
               <span>
                 <span class="service-title" style="display:block;">Estrategia y marca</span>
-                <span class="service-desc" style="display:block;">Posicionamiento, identidad visual y tono de voz para dejar de parecerte a tu competencia.</span>
+                <span class="service-desc" style="display:block;">Posicionamiento, identidad visual y tono de voz para que tu marca comunique con claridad y se reconozca desde el primer vistazo.</span>
               </span>
             </button>
             <button type="button" class="service-item" role="tab" aria-selected="false" data-service="1">
               <span class="service-num">02</span>
               <span>
                 <span class="service-title" style="display:block;">Contenido y redes con IA</span>
-                <span class="service-desc" style="display:block;">Dirección creativa, calendario y producción de piezas con criterio editorial para que tu marca se guarde y se recuerde.</span>
+                <span class="service-desc" style="display:block;">Dirección creativa, calendario editorial y producción de piezas con criterio de marca para publicar con constancia y coherencia.</span>
               </span>
             </button>
             <button type="button" class="service-item" role="tab" aria-selected="false" data-service="2">
               <span class="service-num">03</span>
               <span>
                 <span class="service-title" style="display:block;">Webs, landings y campañas</span>
-                <span class="service-desc" style="display:block;">Páginas diseñadas para que pase algo y campañas en Meta, Google y LinkedIn con números claros.</span>
+                <span class="service-desc" style="display:block;">Páginas pensadas para convertir y campañas en Meta, Google y LinkedIn con seguimiento claro desde el primer día.</span>
               </span>
             </button>
             <button type="button" class="service-item" role="tab" aria-selected="false" data-service="3">
               <span class="service-num">04</span>
               <span>
                 <span class="service-title" style="display:block;">IA y automatizaciones a medida</span>
-                <span class="service-desc" style="display:block;">Sistemas propios para contenidos, leads, CRM y reporting que trabajan en segundo plano mientras tú llevas tu negocio.</span>
+                <span class="service-desc" style="display:block;">Sistemas propios para contenidos, gestión de leads, CRM y reporting que ordenan tu operativa diaria y te devuelven tiempo.</span>
               </span>
             </button>
           </div>
@@ -310,14 +310,14 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
           <div>
             <span class="kicker">DETRÁS DE 4THIS</span>
             <h2 class="sec-h2">
-              Personas reales, <span class="serif-it cobalt">criterio propio</span><br />
-              y muy poca paciencia para lo aburrido.
+              Implicación directa y <span class="serif-it cobalt">criterio</span><br />
+              en cada <span class="serif-it cobalt">proyecto.</span>
             </h2>
             <p class="team-body">
-              Estamos en Madrid y trabajamos con marcas que quieren verse mejor, comunicar más claro y dejar de hacer a mano lo que hoy puede ir solo.
+              Desde Madrid ayudamos a empresas y marcas a comunicar mejor, cuidar su imagen y apoyar su día a día en automatizaciones útiles. Nos involucramos de cerca en cada fase para que cada decisión tenga sentido de negocio.
             </p>
             <p class="team-note">
-              Sin capas. Sin tecnicismos innecesarios. Hablas con quien ejecuta.
+              Comunicación clara, trato cercano y trabajo directo con el equipo que ejecuta.
             </p>
           </div>
         </div>
@@ -329,13 +329,13 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
       <div class="cobalt-stripe-band" aria-hidden="true"></div>
       <div class="container closing-inner">
         <div>
-          <span class="kicker on-dark">TU SIGUIENTE PASO</span>
+          <span class="kicker on-dark">CONTACTO</span>
           <h2 class="closing-h2">
-            Dinos <span class="serif-it blue-dark">hola!</span> y vemos<br />
-            qué sobra y qué falta.
+            Dinos <span class="serif-it blue-dark">hola!</span> y vemos cómo<br />
+            podemos <span class="serif-it blue-dark">ayudarte.</span>
           </h2>
           <p class="closing-sub">
-            Cuéntanos en dos líneas en qué punto está tu marca y dónde se te va el tiempo. Te respondemos en menos de 24 horas (y no te contestará un robot, prometido).
+            Cuéntanos brevemente en qué momento está tu marca y qué objetivos tienes. Revisamos tu mensaje personalmente y te respondemos en menos de 24 horas.
           </p>
           <div class="direct-contact-list" aria-label="Contacto directo">
             <a href="mailto:hola@4thisagency.com">hola@4thisagency.com</a>
@@ -354,24 +354,24 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
           </div>
 
           <div class="field-group">
-            <label for="f-name">¿Cómo te llamas?</label>
+            <label for="f-name">Nombre</label>
             <input id="f-name" name="name" type="text" required autocomplete="name" placeholder="Tu nombre" />
           </div>
           <div class="field-group">
-            <label for="f-email">Tu email (sin spam, palabra)</label>
+            <label for="f-email">Email</label>
             <input id="f-email" name="email" type="email" required autocomplete="email" placeholder="nombre@tuempresa.com" />
           </div>
           <div class="field-group">
-            <label for="f-web">Tu web o Instagram</label>
-            <input id="f-web" name="website" type="text" autocomplete="url" placeholder="@tumarca o tumarca.com" />
+            <label for="f-web">Web o Instagram</label>
+            <input id="f-web" name="website" type="text" autocomplete="url" placeholder="tumarca.com o @tumarca" />
           </div>
           <div class="field-group">
-            <span class="field-label" id="urgencyLabel">¿Qué te urge más?</span>
+            <span class="field-label" id="urgencyLabel">¿En qué podemos ayudarte?</span>
             <div class="pill-row" role="radiogroup" aria-labelledby="urgencyLabel">
               <button type="button" class="pill-choice active" role="radio" aria-checked="true" data-urgency="Marca y contenido">Marca y contenido</button>
               <button type="button" class="pill-choice" role="radio" aria-checked="false" data-urgency="Web y captación">Web y captación</button>
               <button type="button" class="pill-choice" role="radio" aria-checked="false" data-urgency="IA y automatizaciones">IA y automatizaciones</button>
-              <button type="button" class="pill-choice" role="radio" aria-checked="false" data-urgency="Un poco de todo">Un poco de todo</button>
+              <button type="button" class="pill-choice" role="radio" aria-checked="false" data-urgency="Proyecto integral">Proyecto integral</button>
             </div>
           </div>
 
@@ -386,7 +386,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
             <div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-theme="dark"></div>
           )}
 
-          <button type="submit" class="btn-primary form-submit" id="formSubmitBtn">Enviar a 4THIS</button>
+          <button type="submit" class="btn-primary form-submit" id="formSubmitBtn">Enviar consulta</button>
           <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
         </form>
       </div>
@@ -403,9 +403,9 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
     (function () {
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      // 1. Hero interactive stage: QUITAR PEREZA
+      // 1. Hero interactive stage: ACTIVAR FLUJO IA
       const stage = document.getElementById('estudioStage');
-      const btn = document.getElementById('btnQuitarPereza');
+      const btn = document.getElementById('btnActivarFlujo');
       const btnLabel = document.getElementById('btnLabel');
       const btnReset = document.getElementById('btnReset');
       const trashBin = document.getElementById('trashBin');
@@ -424,15 +424,15 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
         stage.classList.remove('is-cleaning');
         stage.classList.add('is-clean');
         btn.classList.add('is-done');
-        btnLabel.textContent = '0% PEREZA · LISTO';
-        trashCount.textContent = 'Papelera · 3 tareas fuera';
+        btnLabel.textContent = 'FLUJO ACTIVO · LISTO';
+        trashCount.textContent = '3 tareas automatizadas';
         aiToastText.textContent = 'Flujo IA completado · 3 piezas listas';
-        dockHint.textContent = 'Listo: piezas editoriales reales preparadas para publicar sin incendios.';
+        dockHint.textContent = 'Listo: piezas editoriales reales preparadas para publicar con orden.';
         btnReset.classList.add('visible');
         busy = false;
       }
 
-      function triggerQuitarPereza() {
+      function activarFlujo() {
         if (busy || stage.classList.contains('is-clean')) return;
         if (reducedMotion) {
           finishClean();
@@ -440,20 +440,20 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
         }
         busy = true;
         btn.classList.add('is-pressed');
-        btnLabel.textContent = 'LIMPIANDO CAOS…';
-        aiToastText.textContent = 'Flujo IA activo · limpiando…';
-        dockHint.textContent = 'Mandando Excels, PDFs eternos y cadenas de correos a la papelera…';
+        btnLabel.textContent = 'OPTIMIZANDO FLUJO…';
+        aiToastText.textContent = 'Flujo IA activo · ordenando piezas…';
+        dockHint.textContent = 'Organizando informes, calendario y revisiones en un solo sistema…';
         stage.classList.add('is-cleaning');
 
         timers.push(setTimeout(() => btn.classList.remove('is-pressed'), 220));
         timers.push(setTimeout(() => {
           trashBin.classList.add('chomp');
-          trashCount.textContent = 'Papelera · 1';
+          trashCount.textContent = 'Automatizadas · 1';
           setTimeout(() => trashBin.classList.remove('chomp'), 190);
         }, 680));
         timers.push(setTimeout(() => {
           trashBin.classList.add('chomp');
-          trashCount.textContent = 'Papelera · 2';
+          trashCount.textContent = 'Automatizadas · 2';
           setTimeout(() => trashBin.classList.remove('chomp'), 190);
         }, 900));
         timers.push(setTimeout(() => {
@@ -463,35 +463,35 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
         }, 1150));
       }
 
-      function resetQuitarPereza() {
+      function resetFlujo() {
         clearTimers();
         busy = false;
         stage.classList.remove('is-cleaning', 'is-clean');
         btn.classList.remove('is-pressed', 'is-done');
-        btnLabel.textContent = 'QUITAR PEREZA';
-        trashCount.textContent = 'Papelera · 0';
-        dockHint.textContent = 'Pulsa para mandar lo aburrido a la papelera y sacar piezas listas.';
+        btnLabel.textContent = 'ACTIVAR FLUJO IA';
+        trashCount.textContent = 'Automatizadas · 0';
+        dockHint.textContent = 'Pulsa para activar el flujo de IA y transformar tareas repetitivas en piezas listas.';
         btnReset.classList.remove('visible');
       }
 
-      btn?.addEventListener('click', triggerQuitarPereza);
-      btnReset?.addEventListener('click', resetQuitarPereza);
+      btn?.addEventListener('click', activarFlujo);
+      btnReset?.addEventListener('click', resetFlujo);
 
       // 2. Pain selector
       const pains = [
         {
-          today: 'El lunes falta texto, el miércoles falta diseño y el viernes subes cualquier cosa por cumplir.',
-          sol: 'Un sistema editorial completo: estrategia, dirección creativa y flujos de IA propios para salir cada semana con nivel de agencia y sin incendios.',
+          today: 'Entre el día a día cuesta mantener un calendario fijo, alinear textos y diseño y sacar piezas que reflejen de verdad el nivel de la marca.',
+          sol: 'Diseñamos un sistema editorial completo que combina estrategia, dirección creativa y flujos propios con IA para publicar cada semana con coherencia y calidad.',
           chip: 'Marca reconocible + ritmo semanal',
         },
         {
-          today: 'Llegan contactos desde la web, Instagram o anuncios, pero entre el día a día nadie responde a tiempo ni hace seguimiento.',
-          sol: 'Landings pensadas para convertir, campañas bien medidas y automatizaciones (CRM, ManyChat, email y avisos) para que ningún cliente potencial se quede en visto.',
-          chip: 'Captación ordenada + respuesta al minuto',
+          today: 'Llegan consultas desde la web, Instagram o campañas, pero sin un seguimiento ágil es fácil perder oportunidades valiosas.',
+          sol: 'Creamos landings orientadas a conversión, campañas bien medidas y automatizaciones (CRM, ManyChat, email y avisos) para responder a tiempo a cada cliente potencial.',
+          chip: 'Captación ordenada + respuesta ágil',
         },
         {
-          today: 'Reportes a mano, copiar datos entre herramientas y horas de trabajo repetitivo que no hacen crecer la marca.',
-          sol: 'Automatizaciones a medida e IA aplicada a tus procesos de marketing y comunicación para que tu equipo vuelva a dedicarse a pensar.',
+          today: 'Reportes manuales, datos repartidos entre herramientas y procesos repetitivos que restan foco a las decisiones importantes.',
+          sol: 'Desarrollamos automatizaciones a medida e IA aplicada a tus procesos de marketing y comunicación para que tu equipo recupere tiempo cada semana.',
           chip: 'Horas recuperadas cada semana',
         },
       ];
@@ -595,7 +595,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
         const turnstileToken = turnstileInput ? turnstileInput.value : '';
 
         if (name.length < 2) {
-          showStatus('error', 'Cuéntanos cómo te llamas (mínimo 2 caracteres).');
+          showStatus('error', 'Introduce tu nombre (mínimo 2 caracteres).');
           document.getElementById('f-name').focus();
           return;
         }
@@ -605,7 +605,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
           return;
         }
         if (!privacyAccepted) {
-          showStatus('error', 'Marca la casilla de Política de Privacidad para poder enviar tu consulta.');
+          showStatus('error', 'Marca la casilla de Política de Privacidad para enviar tu consulta.');
           document.getElementById('f-privacy').focus();
           return;
         }
@@ -630,9 +630,9 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
           });
           const data = await resp.json().catch(() => null);
           if (!resp.ok || !data || !data.ok) {
-            showStatus('error', (data && data.error) || 'No se pudo procesar tu solicitud. Escríbenos a hola@4thisagency.com.');
+            showStatus('error', (data && data.error) || 'No se pudo procesar tu consulta. Escríbenos directamente a hola@4thisagency.com.');
             submitBtn.disabled = false;
-            submitBtn.textContent = 'Enviar a 4THIS';
+            submitBtn.textContent = 'Enviar consulta';
             return;
           }
 
@@ -643,8 +643,8 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
             return;
           }
 
-          showStatus('success', data.message || 'Recibido. Te respondemos en menos de 24 horas.');
-          submitBtn.textContent = 'Enviado a 4THIS ✓';
+          showStatus('success', data.message || 'Consulta recibida. Te responderemos en menos de 24 horas.');
+          submitBtn.textContent = 'Consulta enviada ✓';
           form.reset();
         } catch {
           showStatus(
@@ -652,7 +652,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
             'No hay conexión con el endpoint /api/contact en este entorno. Escríbenos directamente a hola@4thisagency.com.'
           );
           submitBtn.disabled = false;
-          submitBtn.textContent = 'Enviar a 4THIS';
+          submitBtn.textContent = 'Enviar consulta';
         }
       });
     })();

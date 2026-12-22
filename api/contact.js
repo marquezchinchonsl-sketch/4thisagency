@@ -3,7 +3,7 @@ const ALLOWED_URGENCIES = new Set([
   'Marca y contenido',
   'Web y captación',
   'IA y automatizaciones',
-  'Un poco de todo',
+  'Proyecto integral',
 ]);
 
 function escapeHtml(str) {
@@ -49,16 +49,16 @@ export default async function handler(req, res) {
   const turnstileToken = String(body.turnstileToken || '').trim();
 
   if (name.length < 2 || name.length > 120) {
-    return res.status(400).json({ ok: false, field: 'name', error: 'Cuéntanos tu nombre (mínimo 2 caracteres).' });
+    return res.status(400).json({ ok: false, field: 'name', error: 'Introduce tu nombre (mínimo 2 caracteres).' });
   }
   if (!EMAIL_RE.test(email) || email.length > 180) {
-    return res.status(400).json({ ok: false, field: 'email', error: 'Introduce un email válido para poder responderte.' });
+    return res.status(400).json({ ok: false, field: 'email', error: 'Introduce un email válido para que podamos responderte.' });
   }
   if (website.length > 200) {
     return res.status(400).json({ ok: false, field: 'website', error: 'La web o usuario de Instagram es demasiado largo.' });
   }
   if (!ALLOWED_URGENCIES.has(urgency)) {
-    return res.status(400).json({ ok: false, field: 'urgency', error: 'Selecciona qué te urge más.' });
+    return res.status(400).json({ ok: false, field: 'urgency', error: 'Selecciona en qué podemos ayudarte.' });
   }
   if (!privacyAccepted) {
     return res.status(400).json({ ok: false, field: 'privacyAccepted', error: 'Debes aceptar la Política de Privacidad para continuar.' });
@@ -131,7 +131,7 @@ export default async function handler(req, res) {
         from: fromEmail,
         to: [toEmail],
         reply_to: email,
-        subject: `[4THIS Web] ${urgency} — ${name}`,
+        subject: `[4THIS Web] ${urgency} · ${name}`,
         html,
       }),
     });
@@ -148,7 +148,7 @@ export default async function handler(req, res) {
     return res.status(200).json({
       ok: true,
       mode: 'live',
-      message: 'Recibido. Te respondemos en menos de 24 horas desde hola@4thisagency.com.',
+      message: 'Consulta recibida. Te responderemos en menos de 24 horas.',
     });
   } catch {
     return res.status(502).json({
