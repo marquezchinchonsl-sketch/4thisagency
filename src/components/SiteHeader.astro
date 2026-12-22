@@ -1,0 +1,22 @@
+---
+import Logo4This from './Logo4This.astro';
+
+interface Props {
+  isHome?: boolean;
+}
+const { isHome = true } = Astro.props;
+const prefix = isHome ? '' : '/';
+---
+<header class="site-header">
+  <div class="container header-inner">
+    <a href={isHome ? '#top' : '/'} aria-label="4THIS">
+      <Logo4This />
+    </a>
+    <nav class="nav-links" aria-label="Navegación principal">
+      <a href={`${prefix}#que-hacemos`}>Qué hacemos</a>
+      <a href={`${prefix}#como-trabajamos`}>Cómo trabajamos</a>
+      <a href={`${prefix}#quienes-somos`}>Quiénes somos</a>
+    </nav>
+    <a class="btn-primary" href={`${prefix}#contacto`}>Dinos hola</a>
+  </div>
+</header>

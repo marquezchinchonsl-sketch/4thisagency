@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+---
+<BaseLayout
+  title="Política de cookies — 4THIS"
+  description="Información sobre el uso de cookies y tecnologías similares en www.4thisagency.com."
+  canonicalPath="/politica-de-cookies"
+  noindex={true}
+>
+  <SiteHeader isHome={false} />
+
+  <main class="legal-main">
+    <div class="container">
+      <div class="legal-header">
+        <a class="legal-back" href="/">← Volver a 4THIS</a>
+        <div><span class="kicker">TRANSPARENCIA · ART. 22.2 LSSI-CE</span></div>
+        <h1 class="legal-h1">Política de <span class="serif-it cobalt">cookies</span></h1>
+        <p class="legal-updated">Última actualización: 22 de diciembre de 2026</p>
+      </div>
+
+      <article class="legal-card">
+        <section class="legal-section">
+          <h2>1. ¿Qué son las cookies?</h2>
+          <p>
+            Las cookies son pequeños archivos de texto que los sitios web pueden almacenar en tu navegador para recordar preferencias técnicas, garantizar la seguridad del sitio o analizar el uso de la página.
+          </p>
+        </section>
+
+        <section class="legal-section">
+          <h2>2. Qué cookies utiliza actualmente esta web</h2>
+          <p>
+            En su configuración actual, <strong>www.4thisagency.com no utiliza cookies publicitarias, de perfilado ni de analítica de terceros</strong>. Las fuentes tipográficas están autoalojadas en nuestro propio servidor para evitar peticiones innecesarias a terceros.
+          </p>
+          <ul>
+            <li><strong>Cookies técnicas o estrictamente necesarias:</strong> en caso de activarse Cloudflare Turnstile para proteger el formulario frente a spam automatizado, podrán utilizarse mecanismos técnicos estrictamente necesarios para verificar que la solicitud procede de una persona real (exentos de consentimiento previo conforme al art. 22.2 LSSI-CE).</li>
+          </ul>
+          <p>
+            Si en el futuro se incorporase analítica con cookies (como Google Analytics 4) o píxeles publicitarios, se habilitará previamente un panel de consentimiento granular (Consent Mode v2) antes de cargar cualquier cookie no esencial y se actualizará esta tabla.
+          </p>
+        </section>
+
+        <section class="legal-section">
+          <h2>3. Cómo gestionar o desactivar cookies en tu navegador</h2>
+          <p>
+            Puedes permitir, bloquear o eliminar las cookies instaladas en tu dispositivo mediante la configuración de tu navegador habitual (Chrome, Safari, Firefox o Edge).
+          </p>
+        </section>
+
+        <section class="legal-section">
+          <h2>4. Contacto</h2>
+          <p>
+            Si tienes cualquier duda sobre esta Política de Cookies, escríbenos a <a href="mailto:hola@4thisagency.com">hola@4thisagency.com</a>.
+          </p>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <SiteFooter isHome={false} />
+</BaseLayout>

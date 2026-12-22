@@ -1,0 +1,110 @@
+---
+import '../styles/fonts.css';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description,
+  canonicalPath = '/',
+  noindex = false,
+} = Astro.props;
+
+const siteUrl = 'https://www.4thisagency.com';
+const canonicalUrl = canonicalPath === '/' ? `${siteUrl}/` : `${siteUrl}${canonicalPath}`;
+const ogImageUrl = `${siteUrl}/og-image.png`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${siteUrl}/#organization`,
+      name: '4THIS',
+      legalName: '4THIS Digital Marketing Agency, S.L.',
+      url: `${siteUrl}/`,
+      logo: `${siteUrl}/favicon.svg`,
+      email: 'hola@4thisagency.com',
+      telephone: '+34 663 951 715',
+      description:
+        'Agencia de marketing y comunicación en Madrid especializada en IA y automatizaciones.',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'Avenida del Cardenal Herrera Oria',
+        addressLocality: 'Madrid',
+        addressCountry: 'ES',
+      },
+      sameAs: [
+        'https://www.instagram.com/4thisagency/',
+        'https://www.tiktok.com/@4thisagency',
+        'https://www.linkedin.com/in/4this-agency-770b163a4/',
+      ],
+    },
+    {
+      '@type': 'ProfessionalService',
+      '@id': `${siteUrl}/#service`,
+      name: '4THIS',
+      url: `${siteUrl}/`,
+      image: ogImageUrl,
+      telephone: '+34 663 951 715',
+      email: 'hola@4thisagency.com',
+      areaServed: { '@type': 'Country', name: 'España' },
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'Avenida del Cardenal Herrera Oria',
+        addressLocality: 'Madrid',
+        addressCountry: 'ES',
+      },
+      serviceType: [
+        'Estrategia y marca',
+        'Contenido y redes con IA',
+        'Webs, landings y campañas',
+        'IA y automatizaciones a medida',
+      ],
+    },
+  ],
+};
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#F2F3F5" />
+
+    <link rel="preload" href="/fonts/poppins-700-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/poppins-400-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/instrument-serif-400-italic-latin.woff2" as="font" type="font/woff2" crossorigin />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content="4THIS" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body id="top">
+    <slot />
+  </body>
+</html>

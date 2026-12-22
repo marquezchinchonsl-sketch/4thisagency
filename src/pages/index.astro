@@ -1,0 +1,660 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+
+const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
+---
+<BaseLayout
+  title="4THIS — Agencia de marketing y comunicación especializada en IA y automatizaciones"
+  description="Somos 4THIS: agencia de marketing y comunicación en Madrid especializada en IA y automatizaciones. Ideas humanas, sistemas propios y cero humo de agencia."
+  canonicalPath="/"
+>
+  <SiteHeader isHome={true} />
+
+  <main>
+    <!-- HERO · Concepto 2: El estudio por dentro -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-top">
+          <div>
+            <span class="kicker">MARKETING Y COMUNICACIÓN · IA Y AUTOMATIZACIONES · MADRID</span>
+            <h1 class="hero-h1">
+              Hacemos marketing con <span class="serif-it cobalt">cabeza</span><br />
+              y automatizamos lo que da <span class="serif-it cobalt">pereza.</span>
+            </h1>
+            <div class="hero-sub-row">
+              <p class="hero-sub">
+                Somos 4THIS: una agencia de marketing y comunicación en Madrid especializada en IA y automatizaciones. Ideas humanas, sistemas propios y cero reuniones para hablar de otra reunión.
+              </p>
+              <div class="hero-ctas">
+                <a class="btn-primary" href="#contacto">Cuéntanos qué te quita el sueño</a>
+                <a class="btn-link" href="#como-trabajamos">Ver cómo trabajamos</a>
+              </div>
+            </div>
+          </div>
+          <div class="hero-stamp">
+            <div class="stamp-badge">
+              <span class="stamp-stripes" aria-hidden="true"><span></span><span></span><span></span></span>
+              <span>hola! · Estudio 4this Madrid</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Escenario Interactivo Protagonista -->
+        <div class="studio-stage" id="estudioStage">
+          <div class="stage-bar">
+            <div class="stage-side">
+              <span class="dot-cobalt" aria-hidden="true"></span>
+              <span>Lucía · Dirección creativa y marca</span>
+            </div>
+            <div class="stage-side ai-pill">
+              <span class="dot-blue" aria-hidden="true"></span>
+              <span>Adrián · IA y automatizaciones</span>
+            </div>
+          </div>
+
+          <div class="stage-canvas">
+            <img
+              class="stage-img"
+              src="/assets/estudio-lucia-adrian-3d.webp"
+              alt="Estudio 4THIS en Madrid: Lucía y Adrián en su mesa de trabajo 3D mate editorial"
+              width="1280"
+              height="720"
+              fetchpriority="high"
+              decoding="async"
+            />
+
+            <div class="ai-pulse-bar" aria-hidden="true"><div class="ai-pulse-fill"></div></div>
+            <div class="ai-status-toast" id="aiToast" role="status" aria-live="polite">
+              <span class="dot-blue" aria-hidden="true"></span>
+              <span id="aiToastText">Flujo IA activo · limpiando…</span>
+            </div>
+
+            <div class="clean-stamp" id="cleanStamp" aria-live="polite">
+              <span aria-hidden="true">✓</span>
+              <span>0% pereza · Listo para publicar</span>
+            </div>
+
+            <!-- 3 tarjetas odiosas de agencia tradicional -->
+            <div class="chaos-card chaos-1" id="chaos1">
+              <span class="chaos-tag">Tarea manual</span>
+              <div class="chaos-title">Excel del lunes</div>
+              <div class="chaos-meta">09:14 · copiando datos a mano</div>
+            </div>
+
+            <div class="chaos-card chaos-2" id="chaos2">
+              <span class="chaos-tag">Humo clásico</span>
+              <div class="chaos-title">PDF de 80 páginas</div>
+              <div class="chaos-meta">Nadie lo vuelve a abrir</div>
+            </div>
+
+            <div class="chaos-card chaos-3" id="chaos3">
+              <span class="chaos-tag">Bucle infinito</span>
+              <div class="chaos-title">14 correos de cambios</div>
+              <div class="chaos-meta">RE: RE: final_definitivo_v9</div>
+            </div>
+
+            <!-- Piezas reales limpias de 4THIS que emergen tras pulsar -->
+            <div class="clean-tray" aria-label="Piezas reales 4THIS listas para publicar">
+              <div class="clean-piece">
+                <img src="/assets/hola-a.webp" alt="Pieza real 4THIS hola!" width="540" height="675" loading="lazy" decoding="async" />
+                <div class="clean-piece-cap"><span>hola! · IG</span><span class="ok">OK</span></div>
+              </div>
+              <div class="clean-piece">
+                <img src="/assets/ref2-s1.webp" alt="Carrusel real 4THIS" width="540" height="675" loading="lazy" decoding="async" />
+                <div class="clean-piece-cap"><span>Carrusel Ref 2</span><span class="ok">OK</span></div>
+              </div>
+              <div class="clean-piece">
+                <img src="/assets/ref2-s4.webp" alt="Calendario editorial 4THIS" width="540" height="675" loading="lazy" decoding="async" />
+                <div class="clean-piece-cap"><span>Calendario</span><span class="ok">OK</span></div>
+              </div>
+            </div>
+
+            <!-- Papelera animada -->
+            <div class="trash-bin" id="trashBin" aria-live="polite">
+              <span aria-hidden="true">⌫</span>
+              <span id="trashCount">Papelera · 0</span>
+            </div>
+          </div>
+
+          <!-- Botón físico azul cobalto QUITAR PEREZA -->
+          <div class="button-dock">
+            <div class="dock-left">
+              <div class="dock-label">Prueba el botón de nuestra mesa</div>
+              <div class="dock-hint" id="dockHint">Pulsa para mandar lo aburrido a la papelera y sacar piezas listas.</div>
+            </div>
+            <div class="dock-center">
+              <button type="button" class="btn-quitar-pereza" id="btnQuitarPereza">
+                <span id="btnLabel">QUITAR PEREZA</span>
+              </button>
+              <button type="button" class="btn-reset" id="btnReset">
+                Volver a ver caos
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOQUE 2: Dinos qué te frena hoy -->
+    <section class="sec" id="como-trabajamos">
+      <div class="container">
+        <div class="sec-head">
+          <span class="kicker">SIN RODEOS</span>
+          <h2 class="sec-h2">
+            Dinos qué te <span class="serif-it cobalt">frena hoy</span><br />
+            y te enseñamos cómo lo <span class="serif-it cobalt">resolvemos.</span>
+          </h2>
+        </div>
+
+        <div class="pain-grid">
+          <div class="pain-tabs" role="tablist" aria-label="Dolores habituales">
+            <button type="button" class="pain-tab active" role="tab" aria-selected="true" aria-controls="painPanel" data-pain="0">
+              <span class="pain-tab-num">01 · CONTENIDO</span>
+              <span class="pain-tab-title">«Publicamos cuando podemos»</span>
+            </button>
+            <button type="button" class="pain-tab" role="tab" aria-selected="false" aria-controls="painPanel" data-pain="1">
+              <span class="pain-tab-num">02 · CAPTACIÓN</span>
+              <span class="pain-tab-title">«Los leads entran y se enfrían»</span>
+            </button>
+            <button type="button" class="pain-tab" role="tab" aria-selected="false" aria-controls="painPanel" data-pain="2">
+              <span class="pain-tab-num">03 · TIEMPO</span>
+              <span class="pain-tab-title">«Perdemos horas en tareas mecánicas»</span>
+            </button>
+          </div>
+
+          <div class="pain-panel" id="painPanel" role="tabpanel" aria-live="polite">
+            <div>
+              <div class="pain-col-label">Lo que pasa hoy</div>
+              <p class="pain-today" id="painToday">
+                El lunes falta texto, el miércoles falta diseño y el viernes subes cualquier cosa por cumplir.
+              </p>
+            </div>
+            <div>
+              <div class="pain-col-label solution">Lo que monta 4THIS</div>
+              <p class="pain-4this" id="painSolution">
+                Un sistema editorial completo: estrategia, dirección creativa y flujos de IA propios para salir cada semana con nivel de agencia y sin incendios.
+              </p>
+            </div>
+            <div class="pain-footer">
+              <span class="result-chip" id="painChip">Marca reconocible + ritmo semanal</span>
+              <a class="btn-link" href="#contacto">Quiero esto en mi marca</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOQUE 3: Contraste con gracia -->
+    <section class="sec" style="padding-top: 24px;">
+      <div class="container">
+        <div class="sec-head">
+          <span class="kicker">LA DIFERENCIA</span>
+          <h2 class="sec-h2">
+            Menos <span class="serif-it cobalt">humo de agencia,</span><br />
+            más trabajo que se <span class="serif-it cobalt">nota.</span>
+          </h2>
+        </div>
+
+        <div class="contrast-wrap">
+          <div class="contrast-head">
+            <div class="col-old">Lo que ya conoces (y te aburre)</div>
+            <div class="col-new">Cómo trabajamos en 4THIS</div>
+          </div>
+          <div class="contrast-row">
+            <div class="contrast-old">Presentaciones de 80 páginas que nadie vuelve a abrir</div>
+            <div class="contrast-new">Planes claros que empiezan a ejecutarse esta semana</div>
+          </div>
+          <div class="contrast-row">
+            <div class="contrast-old">«Te lo paso el viernes» (de dentro de tres semanas)</div>
+            <div class="contrast-new">Flujos propios con IA para llegar antes y con más nivel</div>
+          </div>
+          <div class="contrast-row">
+            <div class="contrast-old">Hablar con un comercial y que luego te lleve cualquiera</div>
+            <div class="contrast-new">Trato directo con quien piensa, diseña y monta tu sistema</div>
+          </div>
+          <div class="contrast-row">
+            <div class="contrast-old">IA genérica con textos que huelen a robot desde lejos</div>
+            <div class="contrast-new">Criterio creativo humano con automatización detrás</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOQUE 4: Servicios 01–04 -->
+    <section class="sec" id="que-hacemos">
+      <div class="container">
+        <div class="sec-head">
+          <span class="kicker">QUÉ HACEMOS</span>
+          <h2 class="sec-h2">Cuatro cosas, bien <span class="serif-it cobalt">hechas.</span></h2>
+        </div>
+
+        <div class="services-layout">
+          <div class="service-list" role="tablist" aria-label="Servicios de 4THIS">
+            <button type="button" class="service-item active" role="tab" aria-selected="true" data-service="0">
+              <span class="service-num">01</span>
+              <span>
+                <span class="service-title" style="display:block;">Estrategia y marca</span>
+                <span class="service-desc" style="display:block;">Posicionamiento, identidad visual y tono de voz para dejar de parecerte a tu competencia.</span>
+              </span>
+            </button>
+            <button type="button" class="service-item" role="tab" aria-selected="false" data-service="1">
+              <span class="service-num">02</span>
+              <span>
+                <span class="service-title" style="display:block;">Contenido y redes con IA</span>
+                <span class="service-desc" style="display:block;">Dirección creativa, calendario y producción de piezas con criterio editorial para que tu marca se guarde y se recuerde.</span>
+              </span>
+            </button>
+            <button type="button" class="service-item" role="tab" aria-selected="false" data-service="2">
+              <span class="service-num">03</span>
+              <span>
+                <span class="service-title" style="display:block;">Webs, landings y campañas</span>
+                <span class="service-desc" style="display:block;">Páginas diseñadas para que pase algo y campañas en Meta, Google y LinkedIn con números claros.</span>
+              </span>
+            </button>
+            <button type="button" class="service-item" role="tab" aria-selected="false" data-service="3">
+              <span class="service-num">04</span>
+              <span>
+                <span class="service-title" style="display:block;">IA y automatizaciones a medida</span>
+                <span class="service-desc" style="display:block;">Sistemas propios para contenidos, leads, CRM y reporting que trabajan en segundo plano mientras tú llevas tu negocio.</span>
+              </span>
+            </button>
+          </div>
+
+          <aside class="service-showcase" aria-live="polite">
+            <div class="showcase-meta">
+              <span>PIEZA REAL · 4THIS</span>
+              <span class="tag" id="serviceTag">01 · ESTRATEGIA Y MARCA</span>
+            </div>
+            <div class="showcase-img-wrap">
+              <img
+                id="serviceImg"
+                src="/assets/hola-c.webp"
+                alt="Vista previa real de trabajo 4THIS: Estrategia y marca"
+                width="540"
+                height="675"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOQUE 5: Detrás de 4THIS -->
+    <section class="sec" id="quienes-somos" style="padding-top: 24px;">
+      <div class="container">
+        <div class="team-grid">
+          <div class="team-photo-card">
+            <img
+              src="/assets/duo-lucia-adrian-3d.webp"
+              alt="Lucía y Adrián, el dúo detrás de 4THIS en estilo 3D mate editorial"
+              width="1152"
+              height="864"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="team-roles">
+              <div class="team-role">
+                <strong>Lucía</strong>
+                <span>Marketing, comunicación y dirección creativa</span>
+              </div>
+              <div class="team-role">
+                <strong>Adrián</strong>
+                <span>IA y automatizaciones a medida</span>
+              </div>
+            </div>
+          </div>
+          <div>
+            <span class="kicker">DETRÁS DE 4THIS</span>
+            <h2 class="sec-h2">
+              Personas reales, <span class="serif-it cobalt">criterio propio</span><br />
+              y muy poca paciencia para lo aburrido.
+            </h2>
+            <p class="team-body">
+              Estamos en Madrid y trabajamos con marcas que quieren verse mejor, comunicar más claro y dejar de hacer a mano lo que hoy puede ir solo.
+            </p>
+            <p class="team-note">
+              Sin capas. Sin tecnicismos innecesarios. Hablas con quien ejecuta.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOQUE 6: Cierre oscuro #232323 plano -->
+    <section class="closing-dark" id="contacto">
+      <div class="cobalt-stripe-band" aria-hidden="true"></div>
+      <div class="container closing-inner">
+        <div>
+          <span class="kicker on-dark">TU SIGUIENTE PASO</span>
+          <h2 class="closing-h2">
+            Dinos <span class="serif-it blue-dark">hola!</span> y vemos<br />
+            qué sobra y qué falta.
+          </h2>
+          <p class="closing-sub">
+            Cuéntanos en dos líneas en qué punto está tu marca y dónde se te va el tiempo. Te respondemos en menos de 24 horas (y no te contestará un robot, prometido).
+          </p>
+          <div class="direct-contact-list" aria-label="Contacto directo">
+            <a href="mailto:hola@4thisagency.com">hola@4thisagency.com</a>
+            <span aria-hidden="true">·</span>
+            <a href="tel:+34663951715">+34 663 951 715</a>
+            <span aria-hidden="true">·</span>
+            <span>Madrid</span>
+          </div>
+        </div>
+
+        <form class="contact-form" id="contactForm" novalidate>
+          <!-- Honeypot antispam -->
+          <div class="hp-field" aria-hidden="true">
+            <label for="f-company-fax">No rellenar</label>
+            <input id="f-company-fax" name="company_fax" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div class="field-group">
+            <label for="f-name">¿Cómo te llamas?</label>
+            <input id="f-name" name="name" type="text" required autocomplete="name" placeholder="Tu nombre" />
+          </div>
+          <div class="field-group">
+            <label for="f-email">Tu email (sin spam, palabra)</label>
+            <input id="f-email" name="email" type="email" required autocomplete="email" placeholder="nombre@tuempresa.com" />
+          </div>
+          <div class="field-group">
+            <label for="f-web">Tu web o Instagram</label>
+            <input id="f-web" name="website" type="text" autocomplete="url" placeholder="@tumarca o tumarca.com" />
+          </div>
+          <div class="field-group">
+            <span class="field-label" id="urgencyLabel">¿Qué te urge más?</span>
+            <div class="pill-row" role="radiogroup" aria-labelledby="urgencyLabel">
+              <button type="button" class="pill-choice active" role="radio" aria-checked="true" data-urgency="Marca y contenido">Marca y contenido</button>
+              <button type="button" class="pill-choice" role="radio" aria-checked="false" data-urgency="Web y captación">Web y captación</button>
+              <button type="button" class="pill-choice" role="radio" aria-checked="false" data-urgency="IA y automatizaciones">IA y automatizaciones</button>
+              <button type="button" class="pill-choice" role="radio" aria-checked="false" data-urgency="Un poco de todo">Un poco de todo</button>
+            </div>
+          </div>
+
+          <label class="privacy-check">
+            <input id="f-privacy" name="privacyAccepted" type="checkbox" required />
+            <span>
+              He leído y acepto la <a href="/politica-de-privacidad">Política de Privacidad</a> para que 4THIS responda a mi consulta.
+            </span>
+          </label>
+
+          {turnstileSiteKey && (
+            <div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-theme="dark"></div>
+          )}
+
+          <button type="submit" class="btn-primary form-submit" id="formSubmitBtn">Enviar a 4THIS</button>
+          <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+
+      <SiteFooter isHome={true} />
+    </section>
+  </main>
+
+  {turnstileSiteKey && (
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  )}
+
+  <script is:inline>
+    (function () {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // 1. Hero interactive stage: QUITAR PEREZA
+      const stage = document.getElementById('estudioStage');
+      const btn = document.getElementById('btnQuitarPereza');
+      const btnLabel = document.getElementById('btnLabel');
+      const btnReset = document.getElementById('btnReset');
+      const trashBin = document.getElementById('trashBin');
+      const trashCount = document.getElementById('trashCount');
+      const aiToastText = document.getElementById('aiToastText');
+      const dockHint = document.getElementById('dockHint');
+      let busy = false;
+      let timers = [];
+
+      function clearTimers() {
+        timers.forEach(clearTimeout);
+        timers = [];
+      }
+
+      function finishClean() {
+        stage.classList.remove('is-cleaning');
+        stage.classList.add('is-clean');
+        btn.classList.add('is-done');
+        btnLabel.textContent = '0% PEREZA · LISTO';
+        trashCount.textContent = 'Papelera · 3 tareas fuera';
+        aiToastText.textContent = 'Flujo IA completado · 3 piezas listas';
+        dockHint.textContent = 'Listo: piezas editoriales reales preparadas para publicar sin incendios.';
+        btnReset.classList.add('visible');
+        busy = false;
+      }
+
+      function triggerQuitarPereza() {
+        if (busy || stage.classList.contains('is-clean')) return;
+        if (reducedMotion) {
+          finishClean();
+          return;
+        }
+        busy = true;
+        btn.classList.add('is-pressed');
+        btnLabel.textContent = 'LIMPIANDO CAOS…';
+        aiToastText.textContent = 'Flujo IA activo · limpiando…';
+        dockHint.textContent = 'Mandando Excels, PDFs eternos y cadenas de correos a la papelera…';
+        stage.classList.add('is-cleaning');
+
+        timers.push(setTimeout(() => btn.classList.remove('is-pressed'), 220));
+        timers.push(setTimeout(() => {
+          trashBin.classList.add('chomp');
+          trashCount.textContent = 'Papelera · 1';
+          setTimeout(() => trashBin.classList.remove('chomp'), 190);
+        }, 680));
+        timers.push(setTimeout(() => {
+          trashBin.classList.add('chomp');
+          trashCount.textContent = 'Papelera · 2';
+          setTimeout(() => trashBin.classList.remove('chomp'), 190);
+        }, 900));
+        timers.push(setTimeout(() => {
+          trashBin.classList.add('chomp');
+          setTimeout(() => trashBin.classList.remove('chomp'), 240);
+          finishClean();
+        }, 1150));
+      }
+
+      function resetQuitarPereza() {
+        clearTimers();
+        busy = false;
+        stage.classList.remove('is-cleaning', 'is-clean');
+        btn.classList.remove('is-pressed', 'is-done');
+        btnLabel.textContent = 'QUITAR PEREZA';
+        trashCount.textContent = 'Papelera · 0';
+        dockHint.textContent = 'Pulsa para mandar lo aburrido a la papelera y sacar piezas listas.';
+        btnReset.classList.remove('visible');
+      }
+
+      btn?.addEventListener('click', triggerQuitarPereza);
+      btnReset?.addEventListener('click', resetQuitarPereza);
+
+      // 2. Pain selector
+      const pains = [
+        {
+          today: 'El lunes falta texto, el miércoles falta diseño y el viernes subes cualquier cosa por cumplir.',
+          sol: 'Un sistema editorial completo: estrategia, dirección creativa y flujos de IA propios para salir cada semana con nivel de agencia y sin incendios.',
+          chip: 'Marca reconocible + ritmo semanal',
+        },
+        {
+          today: 'Llegan contactos desde la web, Instagram o anuncios, pero entre el día a día nadie responde a tiempo ni hace seguimiento.',
+          sol: 'Landings pensadas para convertir, campañas bien medidas y automatizaciones (CRM, ManyChat, email y avisos) para que ningún cliente potencial se quede en visto.',
+          chip: 'Captación ordenada + respuesta al minuto',
+        },
+        {
+          today: 'Reportes a mano, copiar datos entre herramientas y horas de trabajo repetitivo que no hacen crecer la marca.',
+          sol: 'Automatizaciones a medida e IA aplicada a tus procesos de marketing y comunicación para que tu equipo vuelva a dedicarse a pensar.',
+          chip: 'Horas recuperadas cada semana',
+        },
+      ];
+
+      const painTabs = document.querySelectorAll('.pain-tab');
+      const painPanel = document.getElementById('painPanel');
+      const painToday = document.getElementById('painToday');
+      const painSolution = document.getElementById('painSolution');
+      const painChip = document.getElementById('painChip');
+
+      painTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const idx = Number(tab.getAttribute('data-pain'));
+          painTabs.forEach((t, i) => {
+            const active = i === idx;
+            t.classList.toggle('active', active);
+            t.setAttribute('aria-selected', String(active));
+          });
+          if (reducedMotion) {
+            painToday.textContent = pains[idx].today;
+            painSolution.textContent = pains[idx].sol;
+            painChip.textContent = pains[idx].chip;
+            return;
+          }
+          painPanel.classList.add('switching');
+          setTimeout(() => {
+            painToday.textContent = pains[idx].today;
+            painSolution.textContent = pains[idx].sol;
+            painChip.textContent = pains[idx].chip;
+            painPanel.classList.remove('switching');
+          }, 150);
+        });
+      });
+
+      // 3. Services 01-04 showcase
+      const services = [
+        { tag: '01 · ESTRATEGIA Y MARCA', img: '/assets/hola-c.webp', alt: 'Vista previa real de trabajo 4THIS: Estrategia y marca' },
+        { tag: '02 · CONTENIDO Y REDES CON IA', img: '/assets/ref2-s1.webp', alt: 'Vista previa real de trabajo 4THIS: Contenido y redes con IA' },
+        { tag: '03 · WEBS, LANDINGS Y CAMPAÑAS', img: '/assets/ref2-s4.webp', alt: 'Vista previa real de trabajo 4THIS: Webs, landings y campañas' },
+        { tag: '04 · IA Y AUTOMATIZACIONES', img: '/assets/ref2-s6.webp', alt: 'Vista previa real de trabajo 4THIS: IA y automatizaciones' },
+      ];
+
+      const serviceItems = document.querySelectorAll('.service-item');
+      const serviceImg = document.getElementById('serviceImg');
+      const serviceTag = document.getElementById('serviceTag');
+
+      serviceItems.forEach((item) => {
+        item.addEventListener('click', () => {
+          const idx = Number(item.getAttribute('data-service'));
+          serviceItems.forEach((el, i) => {
+            const active = i === idx;
+            el.classList.toggle('active', active);
+            el.setAttribute('aria-selected', String(active));
+          });
+          serviceTag.textContent = services[idx].tag;
+          if (reducedMotion) {
+            serviceImg.src = services[idx].img;
+            serviceImg.alt = services[idx].alt;
+            return;
+          }
+          serviceImg.style.opacity = '0.35';
+          setTimeout(() => {
+            serviceImg.src = services[idx].img;
+            serviceImg.alt = services[idx].alt;
+            serviceImg.style.opacity = '1';
+          }, 130);
+        });
+      });
+
+      // 4. Contact form pills + real POST /api/contact
+      let selectedUrgency = 'Marca y contenido';
+      const pills = document.querySelectorAll('.pill-choice');
+      pills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          selectedUrgency = pill.getAttribute('data-urgency') || pill.textContent.trim();
+          pills.forEach((b) => {
+            const active = b === pill;
+            b.classList.toggle('active', active);
+            b.setAttribute('aria-checked', String(active));
+          });
+        });
+      });
+
+      const form = document.getElementById('contactForm');
+      const submitBtn = document.getElementById('formSubmitBtn');
+      const statusBox = document.getElementById('formStatus');
+
+      function showStatus(kind, text) {
+        statusBox.className = 'form-status is-visible is-' + kind;
+        statusBox.textContent = text;
+      }
+
+      form?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const name = document.getElementById('f-name').value.trim();
+        const email = document.getElementById('f-email').value.trim();
+        const website = document.getElementById('f-web').value.trim();
+        const privacyAccepted = document.getElementById('f-privacy').checked;
+        const companyFax = document.getElementById('f-company-fax').value;
+        const turnstileInput = form.querySelector('input[name="cf-turnstile-response"]');
+        const turnstileToken = turnstileInput ? turnstileInput.value : '';
+
+        if (name.length < 2) {
+          showStatus('error', 'Cuéntanos cómo te llamas (mínimo 2 caracteres).');
+          document.getElementById('f-name').focus();
+          return;
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          showStatus('error', 'Introduce un email válido para que podamos responderte.');
+          document.getElementById('f-email').focus();
+          return;
+        }
+        if (!privacyAccepted) {
+          showStatus('error', 'Marca la casilla de Política de Privacidad para poder enviar tu consulta.');
+          document.getElementById('f-privacy').focus();
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Enviando…';
+        statusBox.className = 'form-status';
+
+        try {
+          const resp = await fetch('/api/contact', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              name,
+              email,
+              website,
+              urgency: selectedUrgency,
+              privacyAccepted,
+              company_fax: companyFax,
+              turnstileToken,
+            }),
+          });
+          const data = await resp.json().catch(() => null);
+          if (!resp.ok || !data || !data.ok) {
+            showStatus('error', (data && data.error) || 'No se pudo procesar tu solicitud. Escríbenos a hola@4thisagency.com.');
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Enviar a 4THIS';
+            return;
+          }
+
+          if (data.mode === 'preview') {
+            showStatus('preview', data.message);
+            submitBtn.textContent = 'Validado (modo preview)';
+            submitBtn.disabled = false;
+            return;
+          }
+
+          showStatus('success', data.message || 'Recibido. Te respondemos en menos de 24 horas.');
+          submitBtn.textContent = 'Enviado a 4THIS ✓';
+          form.reset();
+        } catch {
+          showStatus(
+            'error',
+            'No hay conexión con el endpoint /api/contact en este entorno. Escríbenos directamente a hola@4thisagency.com.'
+          );
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Enviar a 4THIS';
+        }
+      });
+    })();
+  </script>
+</BaseLayout>

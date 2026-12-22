@@ -1,0 +1,81 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+---
+<BaseLayout
+  title="Aviso legal — 4THIS"
+  description="Aviso legal e información general de 4THIS Digital Marketing Agency, S.L."
+  canonicalPath="/aviso-legal"
+  noindex={true}
+>
+  <SiteHeader isHome={false} />
+
+  <main class="legal-main">
+    <div class="container">
+      <div class="legal-header">
+        <a class="legal-back" href="/">← Volver a 4THIS</a>
+        <div><span class="kicker">INFORMACIÓN LEGAL · LSSI-CE</span></div>
+        <h1 class="legal-h1">Aviso <span class="serif-it cobalt">legal</span></h1>
+        <p class="legal-updated">Última actualización: 22 de diciembre de 2026</p>
+      </div>
+
+      <article class="legal-card">
+        <div class="legal-notice">
+          <strong>Campos pendientes de confirmar antes de producción:</strong> completar el NIF/CIF, el número exacto y código postal del domicilio social en Avenida del Cardenal Herrera Oria (Madrid), y los datos de inscripción en el Registro Mercantil de Madrid.
+        </div>
+
+        <section class="legal-section">
+          <h2>1. Titular del sitio web</h2>
+          <p>
+            En cumplimiento del artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI-CE), se ponen a disposición los datos identificativos del titular del sitio web <strong>www.4thisagency.com</strong>:
+          </p>
+          <ul>
+            <li><strong>Razón social:</strong> 4THIS Digital Marketing Agency, S.L. (nombre comercial: 4THIS)</li>
+            <li><strong>NIF / CIF:</strong> [PENDIENTE DE CONFIRMAR ANTES DE PRODUCCIÓN]</li>
+            <li><strong>Domicilio social:</strong> Avenida del Cardenal Herrera Oria [número y CP pendientes], Madrid, España</li>
+            <li><strong>Datos registrales:</strong> [Pendiente: inscripción en el Registro Mercantil de Madrid]</li>
+            <li><strong>Correo electrónico de contacto:</strong> <a href="mailto:hola@4thisagency.com">hola@4thisagency.com</a></li>
+            <li><strong>Teléfono:</strong> <a href="tel:+34663951715">+34 663 951 715</a></li>
+          </ul>
+        </section>
+
+        <section class="legal-section">
+          <h2>2. Objeto y ámbito de aplicación</h2>
+          <p>
+            El presente sitio web tiene por objeto presentar los servicios de 4THIS como agencia de marketing y comunicación especializada en IA y automatizaciones, así como facilitar un canal de contacto directo para potenciales clientes y colaboradores.
+          </p>
+          <p>
+            El acceso y la navegación por este sitio web atribuyen la condición de persona usuaria e implican la aceptación de las condiciones recogidas en este Aviso Legal.
+          </p>
+        </section>
+
+        <section class="legal-section">
+          <h2>3. Propiedad intelectual e industrial</h2>
+          <p>
+            Todos los contenidos del sitio web (textos, diseños editoriales, logotipos, ilustraciones, código fuente, estructura y elementos gráficos) son titularidad de 4THIS Digital Marketing Agency, S.L. o disponen de licencia legítima de uso, y están protegidos por la normativa española y europea de propiedad intelectual e industrial.
+          </p>
+          <p>
+            Queda prohibida la reproducción, distribución, comunicación pública o transformación total o parcial de dichos contenidos sin autorización expresa y por escrito del titular.
+          </p>
+        </section>
+
+        <section class="legal-section">
+          <h2>4. Responsabilidad y enlaces externos</h2>
+          <p>
+            4THIS trabaja para mantener la disponibilidad y exactitud de los contenidos de esta web, pero no garantiza la ausencia de interrupciones técnicas ajenas a su control. Los enlaces a redes sociales o páginas de terceros tienen carácter meramente informativo y 4THIS no asume responsabilidad sobre los contenidos o políticas de dichos sitios externos.
+          </p>
+        </section>
+
+        <section class="legal-section">
+          <h2>5. Legislación aplicable y jurisdicción</h2>
+          <p>
+            Este Aviso Legal se rige por la legislación española. Para cualquier controversia que pudiera derivarse del acceso o uso del sitio web, las partes se someten a los juzgados y tribunales de Madrid, salvo que la normativa aplicable disponga otro fuero imperativo.
+          </p>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <SiteFooter isHome={false} />
+</BaseLayout>
