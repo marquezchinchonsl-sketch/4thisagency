@@ -208,34 +208,34 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
           <div class="services-sticky" id="servicesSticky">
             <div class="services-layout">
               <div class="service-list" aria-label="Servicios de 4THIS">
-                <button type="button" class="service-item active" data-service="0" aria-current="true">
+                <div class="service-item active" data-service="0">
                   <span class="service-num">01</span>
                   <span>
-                    <span class="service-title" style="display:block;">Estrategia y marca</span>
+                    <h3 class="service-title"><button type="button" aria-current="true">Estrategia y marca</button></h3>
                     <span class="service-desc" style="display:block;">Posicionamiento, identidad visual y tono de voz para que tu marca comunique con claridad y se reconozca desde el primer vistazo.</span>
                   </span>
-                </button>
-                <button type="button" class="service-item" data-service="1">
+                </div>
+                <div class="service-item" data-service="1">
                   <span class="service-num">02</span>
                   <span>
-                    <span class="service-title" style="display:block;">Contenido y redes con IA</span>
+                    <h3 class="service-title"><button type="button">Contenido y redes con IA</button></h3>
                     <span class="service-desc" style="display:block;">Dirección creativa, calendario editorial y producción de piezas con criterio de marca para publicar con constancia y coherencia.</span>
                   </span>
-                </button>
-                <button type="button" class="service-item" data-service="2">
+                </div>
+                <div class="service-item" data-service="2">
                   <span class="service-num">03</span>
                   <span>
-                    <span class="service-title" style="display:block;">Webs, landings y campañas</span>
+                    <h3 class="service-title"><button type="button">Webs, landings y campañas</button></h3>
                     <span class="service-desc" style="display:block;">Páginas pensadas para convertir y campañas en Meta, Google y LinkedIn con seguimiento claro desde el primer día.</span>
                   </span>
-                </button>
-                <button type="button" class="service-item" data-service="3">
+                </div>
+                <div class="service-item" data-service="3">
                   <span class="service-num">04</span>
                   <span>
-                    <span class="service-title" style="display:block;">IA y automatizaciones a medida</span>
+                    <h3 class="service-title"><button type="button">IA y automatizaciones a medida</button></h3>
                     <span class="service-desc" style="display:block;">Sistemas propios para contenidos, gestión de leads, CRM y reporting que ordenan tu operativa diaria y te devuelven tiempo.</span>
                   </span>
-                </button>
+                </div>
               </div>
 
               <aside class="service-showcase">
@@ -741,8 +741,10 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
         serviceItems.forEach((el, i) => {
           const active = i === next;
           el.classList.toggle('active', active);
-          if (active) el.setAttribute('aria-current', 'true');
-          else el.removeAttribute('aria-current');
+          const btn = el.querySelector('button');
+          if (!btn) return;
+          if (active) btn.setAttribute('aria-current', 'true');
+          else btn.removeAttribute('aria-current');
         });
         serviceImgs.forEach((img, i) => {
           const active = i === next;
