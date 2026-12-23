@@ -753,10 +753,14 @@ section[id] { scroll-margin-top: 88px; }
 .services-sticky { position: relative; }
 html.services-pinned .services-sticky {
   position: sticky;
-  top: 88px;
-  min-height: calc(100vh - 112px);
-  display: flex;
-  align-items: center;
+  top: var(--services-top, 88px);
+  min-height: 0;
+  display: block;
+}
+@media (min-width: 961px) {
+  #que-hacemos .sec-head {
+    margin-bottom: clamp(40px, calc(20px + (100vh - 671px) / 4), 105px);
+  }
 }
 html.services-pinned .services-layout {
   width: 100%;

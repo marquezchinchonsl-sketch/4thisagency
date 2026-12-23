@@ -756,17 +756,33 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
         return window.matchMedia('(max-width: 960px)').matches;
       }
 
+      function areasGap() {
+        if (window.innerWidth <= 960) return 40;
+        return Math.min(105, Math.max(40, 20 + (window.innerHeight - 671) / 4));
+      }
+
+      function servicesStickyTop() {
+        const header = document.querySelector('.site-header');
+        const headerH = header ? header.getBoundingClientRect().height : 76;
+        const layout = servicesSticky?.querySelector('.services-layout');
+        const blockH = layout ? layout.offsetHeight : (servicesSticky?.offsetHeight || 0);
+        const centerTop = headerH + (window.innerHeight - headerH - blockH) / 2;
+        const hideTitleTop = headerH + areasGap() - 8;
+        return Math.round(Math.min(centerTop, hideTitleTop));
+      }
+
       function canPinServices() {
         if (!servicesSticky || isMobileServices()) return false;
         if (window.innerHeight < 620) return false;
         const layout = servicesSticky.querySelector('.services-layout');
-        const needed = (layout ? layout.scrollHeight : servicesSticky.scrollHeight) + headerOffset();
+        const needed = (layout ? layout.scrollHeight : servicesSticky.scrollHeight) + servicesStickyTop();
         return window.innerHeight >= needed;
       }
 
       function measureServicesPin() {
         if (!servicesPin || !servicesSticky) return;
         const shortScreen = window.innerHeight < 620;
+        document.documentElement.style.setProperty('--services-top', `${servicesStickyTop()}px`);
         servicesPinned = canPinServices();
         document.documentElement.classList.toggle('services-pinned', servicesPinned);
         document.documentElement.classList.toggle('services-unpinned', shortScreen || (!isMobileServices() && !servicesPinned));
@@ -781,7 +797,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
 
       function updateServicesFromScroll() {
         if (!servicesPin || !servicesPinned) return;
-        const top = headerOffset();
+        const top = servicesStickyTop();
         const rect = servicesPin.getBoundingClientRect();
         const stickyH = servicesSticky.offsetHeight;
         const travel = Math.max(1, servicesPin.offsetHeight - stickyH);
@@ -803,7 +819,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
         const stickyH = servicesSticky.offsetHeight;
         const travel = Math.max(1, servicesPin.offsetHeight - stickyH);
         const pinTop = servicesPin.getBoundingClientRect().top + window.scrollY;
-        const target = pinTop - headerOffset() + (travel * (idx + 0.15)) / 4;
+        const target = pinTop - servicesStickyTop() + (travel * (idx + 0.15)) / 4;
         window.scrollTo({ top: Math.max(0, target), behavior: reducedMotion ? 'auto' : 'smooth' });
       }
 
