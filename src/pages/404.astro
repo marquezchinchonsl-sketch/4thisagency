@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+---
+<BaseLayout
+  title="Página no encontrada · 4THIS"
+  description="No hay ninguna página en esta dirección de 4THIS."
+  noindex={true}
+  omitCanonical={true}
+>
+  <SiteHeader isHome={false} />
+
+  <main class="legal-main not-found-main">
+    <div class="container">
+      <div class="legal-header">
+        <div><span class="kicker">ERROR 404</span></div>
+        <h1 class="legal-h1">Página no <span class="serif-it cobalt">encontrada</span></h1>
+        <p class="not-found-lead">No hay ninguna página en esta dirección. Puedes volver al inicio y seguir desde ahí.</p>
+        <p class="not-found-action"><a class="btn-primary" href="/">Volver al inicio</a></p>
+      </div>
+    </div>
+  </main>
+
+  <SiteFooter isHome={false} />
+</BaseLayout>

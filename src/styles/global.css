@@ -17,7 +17,7 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; overflow-x: clip; }
 body {
-  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Poppins', 'Poppins Fallback', 'Poppins Fallback Android', sans-serif;
   background: var(--bg);
   color: var(--ink);
   -webkit-font-smoothing: antialiased;
@@ -53,7 +53,7 @@ input:focus-visible {
 
 .container { max-width: 1240px; margin: 0 auto; padding: 0 40px; }
 .serif-it {
-  font-family: 'Instrument Serif', Georgia, serif;
+  font-family: 'Instrument Serif', 'Instrument Serif Fallback', 'Instrument Serif Fallback Android', serif;
   font-style: italic;
   font-weight: 400;
   font-size: 1.18em;
@@ -775,6 +775,7 @@ html.services-pinned .services-layout {
   border-top: 1px solid var(--border);
 }
 .service-item {
+  position: relative;
   width: 100%;
   text-align: left;
   background: transparent;
@@ -787,6 +788,31 @@ html.services-pinned .services-layout {
   padding: 26px 16px;
   cursor: pointer;
   transition: background 0.18s ease;
+}
+.service-item:has(button:focus-visible) {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 2px;
+}
+.service-title button {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.service-title button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.service-title button:focus-visible {
+  outline: none;
 }
 .service-item.active {
   background: var(--white);
@@ -1125,6 +1151,28 @@ footer.site-footer {
 /* Legal pages */
 .legal-main {
   padding: 56px 0 88px;
+}
+.not-found-lead {
+  margin-top: 16px;
+  max-width: 38rem;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.not-found-action {
+  margin-top: 28px;
+}
+body:has(.not-found-main) {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+body:has(.not-found-main) .not-found-main {
+  flex: 1 0 auto;
+}
+body:has(.not-found-main) .site-footer {
+  margin-top: auto;
 }
 .legal-header {
   margin-bottom: 36px;

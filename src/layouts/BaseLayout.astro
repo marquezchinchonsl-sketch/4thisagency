@@ -7,6 +7,7 @@ interface Props {
   description: string;
   canonicalPath?: string;
   noindex?: boolean;
+  omitCanonical?: boolean;
 }
 
 const {
@@ -14,12 +15,32 @@ const {
   description,
   canonicalPath = '/',
   noindex = false,
+  omitCanonical = false,
 } = Astro.props;
 
 const siteUrl = 'https://www.4thisagency.com';
 const canonicalUrl = canonicalPath === '/' ? `${siteUrl}/` : `${siteUrl}${canonicalPath}`;
 const ogImageUrl = `${siteUrl}/og-image.png`;
 const logoPngUrl = `${siteUrl}/logo-4this-512.png`;
+
+const services = [
+  {
+    name: 'Estrategia y marca',
+    description: 'Posicionamiento, identidad visual y tono de voz para que tu marca comunique con claridad y se reconozca desde el primer vistazo.',
+  },
+  {
+    name: 'Contenido y redes con IA',
+    description: 'Dirección creativa, calendario editorial y producción de piezas con criterio de marca para publicar con constancia y coherencia.',
+  },
+  {
+    name: 'Webs, landings y campañas',
+    description: 'Páginas pensadas para convertir y campañas en Meta, Google y LinkedIn con seguimiento claro desde el primer día.',
+  },
+  {
+    name: 'IA y automatizaciones a medida',
+    description: 'Sistemas propios para contenidos, gestión de leads, CRM y reporting que ordenan tu operativa diaria y te devuelven tiempo.',
+  },
+];
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -57,6 +78,7 @@ const jsonLd = {
         'https://www.tiktok.com/@4thisagency',
         'https://www.linkedin.com/in/4this-agency-770b163a4/',
       ],
+      subOrganization: { '@id': `${siteUrl}/#service` },
     },
     {
       '@type': 'ProfessionalService',
@@ -82,12 +104,21 @@ const jsonLd = {
           closes: '19:00',
         },
       ],
-      serviceType: [
-        'Estrategia y marca',
-        'Contenido y redes con IA',
-        'Webs, landings y campañas',
-        'IA y automatizaciones a medida',
-      ],
+      parentOrganization: { '@id': `${siteUrl}/#organization` },
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'Qué hacemos',
+        itemListElement: services.map((service) => ({
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: service.name,
+            description: service.description,
+            provider: { '@id': `${siteUrl}/#service` },
+            areaServed: { '@type': 'Country', name: 'España' },
+          },
+        })),
+      },
     },
   ],
 };
@@ -99,7 +130,7 @@ const jsonLd = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonicalUrl} />
+    {!omitCanonical && <link rel="canonical" href={canonicalUrl} />}
     {noindex && <meta name="robots" content="noindex, follow" />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-48x48.png" type="image/png" sizes="48x48" />
@@ -116,7 +147,7 @@ const jsonLd = {
     <meta property="og:site_name" content="4THIS agency" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonicalUrl} />
+    {!omitCanonical && <meta property="og:url" content={canonicalUrl} />}
     <meta property="og:image" content={ogImageUrl} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
