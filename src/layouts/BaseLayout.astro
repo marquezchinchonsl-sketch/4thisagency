@@ -74,6 +74,14 @@ const jsonLd = {
         addressLocality: 'Madrid',
         addressCountry: 'ES',
       },
+      openingHoursSpecification: [
+        {
+          '@type': 'OpeningHoursSpecification',
+          dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+          opens: '09:00',
+          closes: '19:00',
+        },
+      ],
       serviceType: [
         'Estrategia y marca',
         'Contenido y redes con IA',
