@@ -98,6 +98,7 @@ header.site-header {
 }
 .logo-4this { height: 22px; width: auto; display: block; color: var(--ink); }
 .logo-4this.white { color: var(--white); }
+.site-header .logo-4this { color: #083AFD; }
 .nav-links {
   display: flex;
   align-items: center;
