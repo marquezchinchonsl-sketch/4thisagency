@@ -411,64 +411,168 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
 
   <script is:inline>
     (function () {
-      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let reducedMotion = motionQuery.matches;
       const fineHover = window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 961px)');
       const headerOffset = () => {
         const header = document.querySelector('.site-header');
         return (header ? header.getBoundingClientRect().height : 76) + 12;
       };
 
-      // 1. Hero: autoplay when the frame is in view
+      // 1. Hero: loop while the frame is in view
       const stage = document.getElementById('estudioStage');
       const trashBin = document.getElementById('trashBin');
       const trashCount = document.getElementById('trashCount');
       const dockHintText = document.getElementById('dockHintText');
       const heroStatus = document.getElementById('heroStatus');
+      const pulseFill = stage?.querySelector('.ai-pulse-fill');
       const HERO_READY = 'Listo: piezas editoriales reales preparadas para publicar con orden.';
       const HERO_WORKING = 'Organizando informes, calendario y revisiones en un solo sistema…';
-      let heroStarted = false;
-      let heroTimers = [];
+      const HERO_HOLD = 6000;
+      const HERO_RESET = 700;
+      let heroAnnounced = false;
+      let heroLooping = false;
+      let heroInView = false;
+      let heroHover = false;
+      let heroPaused = false;
+      let heroTimer = 0;
+      let heroRemain = 0;
+      let heroMark = 0;
+      let heroNext = null;
+      let heroCycle = 0;
+
+      function heroAnimations() {
+        return stage ? stage.getAnimations({ subtree: true }) : [];
+      }
 
       function finishHero(announce) {
         if (!stage) return;
-        stage.classList.remove('is-playing', 'is-sorting', 'sort-1', 'sort-2', 'sort-3');
+        stage.classList.remove('is-playing', 'is-sorting', 'is-resetting', 'is-reset-in', 'sort-1', 'sort-2', 'sort-3');
         stage.classList.add('is-clean');
         if (trashCount) trashCount.textContent = '3 tareas automatizadas';
         if (dockHintText) dockHintText.textContent = HERO_READY;
-        if (announce && heroStatus) heroStatus.textContent = HERO_READY;
+        if (announce && !heroAnnounced && heroStatus) {
+          heroAnnounced = true;
+          heroStatus.textContent = HERO_READY;
+        }
       }
 
-      function playHero() {
-        if (!stage || heroStarted) return;
-        heroStarted = true;
-        if (reducedMotion) {
-          finishHero(false);
-          return;
+      function armHero(ms, fn) {
+        heroNext = fn;
+        heroRemain = ms;
+        heroMark = performance.now();
+        heroTimer = window.setTimeout(() => {
+          heroTimer = 0;
+          heroNext = null;
+          fn();
+        }, ms);
+      }
+
+      function pauseHero() {
+        if (!heroLooping || heroPaused || reducedMotion) return;
+        heroPaused = true;
+        if (heroTimer) {
+          heroRemain = Math.max(0, heroRemain - (performance.now() - heroMark));
+          window.clearTimeout(heroTimer);
+          heroTimer = 0;
         }
-        stage.classList.remove('is-clean');
+        heroAnimations().forEach((animation) => animation.pause());
+      }
+
+      function resumeHero() {
+        if (!heroPaused || document.hidden || !heroInView || heroHover || reducedMotion) return;
+        heroPaused = false;
+        heroAnimations().forEach((animation) => animation.play());
+        if (heroNext) armHero(heroRemain, heroNext);
+      }
+
+      function syncHeroPause() {
+        if (!heroLooping || reducedMotion) return;
+        if (document.hidden || !heroInView || heroHover) pauseHero();
+        else resumeHero();
+      }
+
+      function beginHeroCycle() {
+        if (!stage || reducedMotion) return;
+        const cycle = ++heroCycle;
+        stage.classList.remove('is-clean', 'is-resetting', 'is-reset-in', 'sort-1', 'sort-2', 'sort-3');
         stage.classList.add('is-playing', 'is-sorting');
+        if (pulseFill) {
+          pulseFill.style.transition = 'none';
+          pulseFill.style.width = '0%';
+          pulseFill.style.opacity = '1';
+          void pulseFill.offsetWidth;
+          pulseFill.style.transition = '';
+          pulseFill.style.width = '';
+        }
         if (trashCount) trashCount.textContent = 'Automatizadas · 0';
         if (dockHintText) dockHintText.textContent = HERO_WORKING;
+        trashBin?.classList.remove('chomp');
 
-        const later = (ms, fn) => heroTimers.push(setTimeout(fn, ms));
-        later(1100, () => {
+        armHero(1100, () => {
+          if (cycle !== heroCycle) return;
           stage.classList.add('sort-1');
           trashBin?.classList.add('chomp');
           if (trashCount) trashCount.textContent = 'Automatizadas · 1';
-          later(190, () => trashBin?.classList.remove('chomp'));
+          armHero(190, () => {
+            trashBin?.classList.remove('chomp');
+            armHero(610, () => {
+              if (cycle !== heroCycle) return;
+              stage.classList.add('sort-2');
+              trashBin?.classList.add('chomp');
+              if (trashCount) trashCount.textContent = 'Automatizadas · 2';
+              armHero(190, () => {
+                trashBin?.classList.remove('chomp');
+                armHero(610, () => {
+                  if (cycle !== heroCycle) return;
+                  stage.classList.add('sort-3');
+                  trashBin?.classList.add('chomp');
+                  armHero(240, () => {
+                    trashBin?.classList.remove('chomp');
+                    armHero(460, () => {
+                      if (cycle !== heroCycle) return;
+                      finishHero(true);
+                      armHero(HERO_HOLD, () => {
+                        if (cycle !== heroCycle) return;
+                        stage.classList.add('is-resetting');
+                        armHero(360, () => {
+                          if (cycle !== heroCycle) return;
+                          stage.classList.remove('is-clean', 'is-sorting', 'sort-1', 'sort-2', 'sort-3');
+                          stage.classList.add('is-playing', 'is-reset-in');
+                          if (pulseFill) {
+                            pulseFill.style.transition = 'none';
+                            pulseFill.style.width = '0%';
+                          }
+                          armHero(HERO_RESET - 360, () => {
+                            if (cycle !== heroCycle) return;
+                            beginHeroCycle();
+                          });
+                        });
+                      });
+                    });
+                  });
+                });
+              });
+            });
+          });
         });
-        later(1900, () => {
-          stage.classList.add('sort-2');
-          trashBin?.classList.add('chomp');
-          if (trashCount) trashCount.textContent = 'Automatizadas · 2';
-          later(190, () => trashBin?.classList.remove('chomp'));
-        });
-        later(2700, () => {
-          stage.classList.add('sort-3');
-          trashBin?.classList.add('chomp');
-          later(240, () => trashBin?.classList.remove('chomp'));
-        });
-        later(3400, () => finishHero(true));
+      }
+
+      function startHeroLoop() {
+        if (!stage || heroLooping || reducedMotion) return;
+        heroLooping = true;
+        beginHeroCycle();
+        syncHeroPause();
+      }
+
+      function stopHeroLoop(showFinal) {
+        heroLooping = false;
+        heroPaused = false;
+        heroCycle += 1;
+        if (heroTimer) window.clearTimeout(heroTimer);
+        heroTimer = 0;
+        heroNext = null;
+        if (showFinal) finishHero(false);
       }
 
       if (stage) {
@@ -481,14 +585,30 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
           if (dockHintText) dockHintText.textContent = HERO_WORKING;
           const heroIo = new IntersectionObserver((entries) => {
             entries.forEach((entry) => {
-              if (entry.isIntersecting && entry.intersectionRatio >= 0.4) {
-                playHero();
-                heroIo.disconnect();
-              }
+              heroInView = entry.isIntersecting && entry.intersectionRatio >= 0.4;
+              if (heroInView && !heroLooping) startHeroLoop();
+              else syncHeroPause();
             });
-          }, { threshold: [0.4, 0.6] });
+          }, { threshold: [0, 0.4, 0.6] });
           heroIo.observe(stage);
+          document.addEventListener('visibilitychange', syncHeroPause);
+          const hoverMq = window.matchMedia('(hover: hover) and (pointer: fine)');
+          stage.addEventListener('pointerenter', (event) => {
+            if (event.pointerType !== 'mouse' || !hoverMq.matches) return;
+            heroHover = true;
+            syncHeroPause();
+          });
+          stage.addEventListener('pointerleave', (event) => {
+            if (event.pointerType !== 'mouse') return;
+            heroHover = false;
+            syncHeroPause();
+          });
         }
+        motionQuery.addEventListener('change', () => {
+          reducedMotion = motionQuery.matches;
+          if (reducedMotion) stopHeroLoop(true);
+          else if (heroInView) startHeroLoop();
+        });
       }
 
       // 2. Pain selector: hover on fine pointers, stacked cards on touch / no-JS

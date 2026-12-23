@@ -1617,6 +1617,27 @@ html.js .steps-timeline.will-animate.is-drawn .step-item:nth-child(3) { transiti
   }
 }
 
+/* Hero: reinicio suave entre vueltas */
+.studio-frame .trash-bin { transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.45s ease; }
+.studio-frame.is-resetting .clean-piece,
+.studio-frame.is-resetting .clean-stamp,
+.studio-frame.is-resetting .trash-bin {
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+.studio-frame.is-resetting .chaos-card {
+  opacity: 0;
+  animation: none;
+}
+.studio-frame.is-reset-in .chaos-card {
+  opacity: 1;
+  transition: opacity 0.35s ease;
+}
+.studio-frame.is-resetting .ai-pulse-fill {
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
 /* Hero: tarjeta más alta para que las piezas no tapen las caras */
 .studio-frame .stage-canvas {
   --stage-extra: 0px;
