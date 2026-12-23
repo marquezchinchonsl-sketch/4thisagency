@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import TicketEstudio from '../components/TicketEstudio.astro';
 
 const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
 ---
@@ -283,38 +284,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
       </div>
     </section>
 
-    <!-- BLOQUE: Experiencia por sector -->
-    <section class="sec" id="proyectos" style="padding-top: 24px;">
-      <div class="container">
-        <div class="sec-head">
-          <span class="kicker">EXPERIENCIA POR SECTOR</span>
-          <h2 class="sec-h2">Proyectos reales en distintos <span class="serif-it cobalt">sectores.</span></h2>
-        </div>
-        <div class="sector-grid">
-          <article class="sector-card">
-            <span class="sector-num">01</span>
-            <span class="sector-tag">APP Y PRODUCTO DIGITAL</span>
-            <h3 class="sector-title">Lanzamiento y captación desde cero</h3>
-            <p class="sector-desc">Definimos el posicionamiento, la landing de descarga y un sistema editorial en redes para arrancar con una identidad clara y publicar cada semana con orden.</p>
-            <ul class="chip-row" aria-label="Entregables"><li class="chip">Landing de captación</li><li class="chip">Contenido en redes</li><li class="chip">Sistema editorial</li></ul>
-          </article>
-          <article class="sector-card">
-            <span class="sector-num">02</span>
-            <span class="sector-tag">MARCA DE CONSUMO / ECOMMERCE</span>
-            <h3 class="sector-title">Contenido constante y campañas medidas</h3>
-            <p class="sector-desc">Ordenamos la estrategia mensual de contenido y activamos campañas en Meta y Google Ads con una estructura clara para medir qué mensajes y piezas funcionan mejor.</p>
-            <ul class="chip-row" aria-label="Entregables"><li class="chip">Calendario mensual</li><li class="chip">Meta y Google Ads</li><li class="chip">Medición clara</li></ul>
-          </article>
-          <article class="sector-card">
-            <span class="sector-num">03</span>
-            <span class="sector-tag">SERVICIOS Y SALUD / B2B</span>
-            <h3 class="sector-title">Captación ordenada y seguimiento automático</h3>
-            <p class="sector-desc">Construimos una landing orientada a conversión, campañas de búsqueda y flujos automáticos de seguimiento de leads y reporting para responder a tiempo a cada contacto.</p>
-            <ul class="chip-row" aria-label="Entregables"><li class="chip">Landing de conversión</li><li class="chip">Campañas de búsqueda</li><li class="chip">Automatización y reporting</li></ul>
-          </article>
-        </div>
-      </div>
-    </section>
+    <TicketEstudio />
 
     <!-- BLOQUE 5: Detrás de 4THIS -->
     <section class="sec" id="quienes-somos" style="padding-top: 24px;">
