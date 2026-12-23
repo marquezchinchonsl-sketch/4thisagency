@@ -97,15 +97,11 @@ export default async function handler(req, res) {
   const fromEmail = process.env.CONTACT_FROM_EMAIL || '4THIS Web <web@4thisagency.com>';
 
   if (!resendKey) {
-    const missingEnv = ['RESEND_API_KEY'];
-    if (!process.env.CONTACT_TO_EMAIL) missingEnv.push('CONTACT_TO_EMAIL');
-    if (!process.env.CONTACT_FROM_EMAIL) missingEnv.push('CONTACT_FROM_EMAIL');
     return res.status(200).json({
       ok: true,
-      mode: 'preview',
-      missingEnv,
-      message:
-        'Formulario validado correctamente en modo preview. Para activar el envío real por email en producción falta configurar RESEND_API_KEY en Vercel. Mientras tanto puedes escribirnos directamente a hola@4thisagency.com.',
+      mode: 'mailto',
+      to: toEmail,
+      message: 'Datos validados. Completa el envío desde tu aplicación de correo.',
     });
   }
 
@@ -145,7 +141,7 @@ export default async function handler(req, res) {
       const detail = await resendResp.text().catch(() => '');
       return res.status(502).json({
         ok: false,
-        error: 'No se pudo enviar el mensaje en este momento. Escríbenos a hola@4thisagency.com.',
+        error: 'No se pudo completar el envío automático ahora mismo. Puedes escribirnos directamente a hola@4thisagency.com.',
         detail: detail.slice(0, 200),
       });
     }
@@ -158,7 +154,7 @@ export default async function handler(req, res) {
   } catch {
     return res.status(502).json({
       ok: false,
-      error: 'Error de conexión al enviar. Escríbenos directamente a hola@4thisagency.com.',
+      error: 'Error de conexión al tramitar tu consulta. Puedes escribirnos directamente a hola@4thisagency.com.',
     });
   }
 }

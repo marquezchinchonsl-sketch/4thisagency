@@ -9,7 +9,8 @@ const prefix = isHome ? '' : '/';
 ---
 <header class="site-header">
   <div class="container header-inner">
-    <a href={isHome ? '#top' : '/'} aria-label="4THIS">
+    <a href={isHome ? '#top' : '/'}>
+      <span class="sr-only">4THIS</span>
       <Logo4This />
     </a>
     <nav class="nav-links" aria-label="Navegación principal">

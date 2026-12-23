@@ -4,6 +4,14 @@
   "outputDirectory": "dist",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    { "source": "/aviso_legal", "destination": "/aviso-legal", "statusCode": 301 },
+    { "source": "/aviso_legal.html", "destination": "/aviso-legal", "statusCode": 301 },
+    { "source": "/politica_privacidad", "destination": "/politica-de-privacidad", "statusCode": 301 },
+    { "source": "/politica_privacidad.html", "destination": "/politica-de-privacidad", "statusCode": 301 },
+    { "source": "/politica_cookies", "destination": "/politica-de-cookies", "statusCode": 301 },
+    { "source": "/politica_cookies.html", "destination": "/politica-de-cookies", "statusCode": 301 }
+  ],
   "headers": [
     {
       "source": "/fonts/(.*)",

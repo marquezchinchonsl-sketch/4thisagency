@@ -7,7 +7,7 @@ import TicketEstudio from '../components/TicketEstudio.astro';
 const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
 ---
 <BaseLayout
-  title="4THIS · Agencia de marketing y comunicación especializada en IA y automatizaciones"
+  title="4THIS agency · Agencia de marketing y comunicación especializada en IA y automatizaciones"
   description="Somos 4THIS, una agencia de marketing y comunicación en Madrid especializada en IA y automatizaciones. Estrategia, creatividad y sistemas propios para hacer crecer tu marca."
   canonicalPath="/"
 >
@@ -552,6 +552,69 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
         statusBox.textContent = text;
       }
 
+      function buildMailtoHref(payload, toAddress) {
+        const to = toAddress || 'hola@4thisagency.com';
+        const subject = '[4THIS Web] ' + payload.urgency + ' · ' + payload.name;
+        const lines = [
+          'Hola equipo de 4THIS,',
+          '',
+          'Nombre: ' + payload.name,
+          'Email: ' + payload.email,
+          'Web o Instagram: ' + (payload.website || 'No indicado'),
+          'Área prioritaria: ' + payload.urgency,
+        ];
+        if (payload.message) {
+          lines.push('', 'Proyecto:', payload.message);
+        }
+        lines.push('', 'He leído y acepto la Política de Privacidad de 4THIS.');
+        const body = lines.join('\r\n');
+        return 'mailto:' + to + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      }
+
+      function triggerMailto(href) {
+        const link = document.createElement('a');
+        link.href = href;
+        link.style.display = 'none';
+        link.setAttribute('data-mailto-trigger', 'true');
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+      }
+
+      function showMailtoNotice(kind, headline, mailtoHref, toAddress) {
+        const to = toAddress || 'hola@4thisagency.com';
+        statusBox.className = 'form-status is-visible is-' + kind;
+        statusBox.textContent = '';
+
+        const p = document.createElement('p');
+        p.className = 'form-status-lead';
+        p.textContent = headline;
+        statusBox.appendChild(p);
+
+        const actionWrap = document.createElement('div');
+        actionWrap.className = 'form-status-actions';
+        const openBtn = document.createElement('a');
+        openBtn.className = 'form-mailto-btn';
+        openBtn.href = mailtoHref;
+        openBtn.textContent = 'Abrir mi correo con los datos rellenos →';
+        actionWrap.appendChild(openBtn);
+        statusBox.appendChild(actionWrap);
+
+        const direct = document.createElement('p');
+        direct.className = 'form-direct-links';
+        direct.appendChild(document.createTextNode('Si no se abre tu correo, escríbenos o llámanos directamente: '));
+        const mailLink = document.createElement('a');
+        mailLink.href = 'mailto:' + to;
+        mailLink.textContent = to;
+        direct.appendChild(mailLink);
+        direct.appendChild(document.createTextNode(' · '));
+        const telLink = document.createElement('a');
+        telLink.href = 'tel:+34663951715';
+        telLink.textContent = '+34 663 951 715';
+        direct.appendChild(telLink);
+        statusBox.appendChild(direct);
+      }
+
       form?.addEventListener('submit', async (e) => {
         e.preventDefault();
         const name = document.getElementById('f-name').value.trim();
@@ -574,52 +637,75 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
           return;
         }
         if (!privacyAccepted) {
-          showStatus('error', 'Marca la casilla de Política de Privacidad para enviar tu consulta.');
+          showStatus('error', 'Marca la casilla de Política de Privacidad para continuar.');
           document.getElementById('f-privacy').focus();
           return;
         }
 
+        const payload = {
+          name,
+          email,
+          website,
+          message,
+          urgency: selectedUrgency,
+          privacyAccepted,
+          company_fax: companyFax,
+          turnstileToken,
+        };
+
         submitBtn.disabled = true;
-        submitBtn.textContent = 'Enviando…';
+        submitBtn.textContent = 'Validando…';
         statusBox.className = 'form-status';
 
         try {
           const resp = await fetch('/api/contact', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              name,
-              email,
-              website,
-              message,
-              urgency: selectedUrgency,
-              privacyAccepted,
-              company_fax: companyFax,
-              turnstileToken,
-            }),
+            body: JSON.stringify(payload),
           });
           const data = await resp.json().catch(() => null);
+
           if (!resp.ok || !data || !data.ok) {
-            showStatus('error', (data && data.error) || 'No se pudo procesar tu consulta. Escríbenos directamente a hola@4thisagency.com.');
             submitBtn.disabled = false;
             submitBtn.textContent = 'Enviar consulta';
+            if (resp.status >= 400 && resp.status < 500 && data && data.error) {
+              showStatus('error', data.error);
+              return;
+            }
+            const fallbackHref = buildMailtoHref(payload, 'hola@4thisagency.com');
+            showMailtoNotice(
+              'error',
+              'No hemos podido tramitar tu consulta automáticamente. Falta pulsar enviar desde tu correo para que la recibamos:',
+              fallbackHref,
+              'hola@4thisagency.com'
+            );
             return;
           }
 
-          if (data.mode === 'preview') {
-            showStatus('preview', data.message);
-            submitBtn.textContent = 'Validado (modo preview)';
+          if (data.mode === 'mailto') {
+            const mailtoHref = buildMailtoHref(payload, data.to || 'hola@4thisagency.com');
+            showMailtoNotice(
+              'mailto',
+              'Falta un último paso: pulsa enviar en tu aplicación de correo para que recibamos tu consulta. Tus datos se han conservado aquí.',
+              mailtoHref,
+              data.to || 'hola@4thisagency.com'
+            );
             submitBtn.disabled = false;
+            submitBtn.textContent = 'Enviar consulta';
+            triggerMailto(mailtoHref);
             return;
           }
 
           showStatus('success', data.message || 'Consulta recibida. Te responderemos en menos de 24 horas.');
-          submitBtn.textContent = 'Consulta enviada ✓';
+          submitBtn.textContent = 'Consulta recibida ✓';
           form.reset();
         } catch {
-          showStatus(
+          const fallbackHref = buildMailtoHref(payload, 'hola@4thisagency.com');
+          showMailtoNotice(
             'error',
-            'No hay conexión con el endpoint /api/contact en este entorno. Escríbenos directamente a hola@4thisagency.com.'
+            'No hay conexión con el servidor en este momento. Falta pulsar enviar desde tu correo para que recibamos tu consulta:',
+            fallbackHref,
+            'hola@4thisagency.com'
           );
           submitBtn.disabled = false;
           submitBtn.textContent = 'Enviar consulta';
