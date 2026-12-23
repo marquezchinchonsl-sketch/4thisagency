@@ -412,7 +412,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
   <script is:inline>
     (function () {
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const fineHover = window.matchMedia('(hover: hover) and (pointer: fine)');
+      const fineHover = window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 961px)');
       const headerOffset = () => {
         const header = document.querySelector('.site-header');
         return (header ? header.getBoundingClientRect().height : 76) + 12;
@@ -531,7 +531,10 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
             panel.setAttribute('aria-labelledby', 'painTab' + i);
             panel.hidden = false;
           });
+          const activeIndex = painTabs.findIndex((tab) => tab.classList.contains('active'));
+          setPain(activeIndex >= 0 ? activeIndex : 0);
         } else {
+          clearTimeout(painHoverTimer);
           painGrid.removeAttribute('role');
           painGrid.removeAttribute('aria-label');
           painTabs.forEach((tab) => {
@@ -542,6 +545,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
           });
           painPanels.forEach((panel) => {
             panel.removeAttribute('role');
+            panel.removeAttribute('aria-labelledby');
             panel.classList.add('is-active');
           });
         }
