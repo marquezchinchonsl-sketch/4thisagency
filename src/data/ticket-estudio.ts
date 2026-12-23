@@ -1,9 +1,9 @@
 // Cifras del bloque «Lo que ya rueda en el estudio» (Ticket táctil 4THIS).
 // Cambia aquí los números, títulos, chips o badges: no hace falta tocar nada más.
 export const ticketIntro = {
-  kicker: 'PARTE DEL ESTUDIO',
-  titleStart: 'Lo que ya rueda en el',
-  titleItalic: 'estudio.',
+  kicker: 'EN CIFRAS',
+  titleStart: 'Lo que ya rueda en la',
+  titleItalic: 'agencia.',
   lead: 'Marketing, comunicación, agentes de IA y automatizaciones trabajando en proyectos reales.',
   metaDark: 'MADRID · EQUIPO PROPIO',
   meta: 'MARKETING · IA · AUTOMATIZACIÓN',
