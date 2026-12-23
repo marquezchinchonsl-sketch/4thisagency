@@ -1,0 +1,60 @@
+---
+import { ticketIntro, ticketHead, ticketRows, ticketTotal } from '../data/ticket-estudio';
+const icons = {
+  grid: '<rect x="2.5" y="2.5" width="6" height="6" rx="1.2"/><rect x="11.5" y="2.5" width="6" height="6" rx="1.2"/><rect x="2.5" y="11.5" width="6" height="6" rx="1.2"/><rect x="11.5" y="11.5" width="6" height="6" rx="1.2"/>',
+  spark: '<circle cx="10" cy="10" r="3"/><path d="M10 2.5v3M10 14.5v3M2.5 10h3M14.5 10h3"/><path d="M4.7 4.7l2.1 2.1M13.2 13.2l2.1 2.1M15.3 4.7l-2.1 2.1M6.8 13.2l-2.1 2.1"/>',
+  flow: '<path d="M3.5 7.5h11l-2.5-2.5"/><path d="M16.5 12.5h-11l2.5 2.5"/>',
+};
+---
+<section class="sec ticket-sec" id="proyectos">
+  <div class="container ticket-split">
+    <div class="ticket-left">
+      <span class="kicker">{ticketIntro.kicker}</span>
+      <h2 class="sec-h2">{ticketIntro.titleStart} <span class="serif-it cobalt">{ticketIntro.titleItalic}</span></h2>
+      <p class="ticket-lead">{ticketIntro.lead}</p>
+      <div class="ticket-meta"><span class="dark">{ticketIntro.metaDark}</span><span>{ticketIntro.meta}</span></div>
+    </div>
+
+    <div class="ticket-wrap">
+      <svg class="zz" aria-hidden="true" preserveAspectRatio="none"><defs><pattern id="zzTop" width="15" height="9" patternUnits="userSpaceOnUse"><path d="M0 9 L7.5 1 L15 9 Z" fill="#FFFFFF" stroke="#D8DBE2" stroke-width="1"/></pattern></defs><rect width="100%" height="9" fill="url(#zzTop)"/></svg>
+      <div class="ticket-body">
+        <div class="ticket-head">
+          <div class="head-left"><span class="t-brand">{ticketHead.brand}</span><span class="t-code">{ticketHead.code}</span></div>
+          <span class="t-live"><span class="dot-c" aria-hidden="true"></span>{ticketHead.live}</span>
+        </div>
+        {ticketRows.map((r) => (
+          <div class="t-row">
+            <div class="icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#083AFD" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" set:html={icons[r.icon as keyof typeof icons]} />
+            </div>
+            <div class="t-num">{r.value}</div>
+            <div class="t-info">
+              <div class="t-title">{r.title}</div>
+              <ul class="t-chips">{r.chips.map((ch) => <li class="t-chip">{ch}</li>)}</ul>
+            </div>
+            <span class={`t-stamp ${r.badgeStyle === 'ink' ? 'stamp-ink' : 'stamp-co'}`}>{r.badge}</span>
+          </div>
+        ))}
+      </div>
+      <div class="perf-divider" aria-hidden="true"><span class="notch notch-l"></span><span class="perf-line"></span><span class="notch notch-r"></span></div>
+      <div class="ticket-total">
+        <div>
+          <div class="tot-kicker">{ticketTotal.kicker}</div>
+          <div class="tot-title">{ticketTotal.title}</div>
+        </div>
+        <div class="tot-right">
+          <div class="tot-fig"><span class="tot-num">{ticketTotal.value}</span>{ticketTotal.unit && <span class="tot-unit">{ticketTotal.unit}</span>}</div>
+          <div class="barcode-row"><span class="barcode-txt">{ticketTotal.stamp}</span><svg class="barcode" width="78" height="16" aria-hidden="true" viewBox="0 0 78 16" fill="rgba(242,241,236,0.34)" xmlns="http://www.w3.org/2000/svg">
+                <rect x="0" y="0" width="2" height="16"/><rect x="4" y="0" width="1" height="16"/><rect x="7" y="0" width="3" height="16"/>
+                <rect x="12" y="0" width="1" height="16"/><rect x="15" y="0" width="2" height="16"/><rect x="20" y="0" width="4" height="16"/>
+                <rect x="26" y="0" width="1" height="16"/><rect x="29" y="0" width="2" height="16"/><rect x="34" y="0" width="1" height="16"/>
+                <rect x="37" y="0" width="3" height="16"/><rect x="42" y="0" width="2" height="16"/><rect x="47" y="0" width="1" height="16"/>
+                <rect x="50" y="0" width="3" height="16"/><rect x="55" y="0" width="1" height="16"/><rect x="59" y="0" width="2" height="16"/>
+                <rect x="63" y="0" width="4" height="16"/><rect x="69" y="0" width="1" height="16"/><rect x="73" y="0" width="2" height="16"/><rect x="77" y="0" width="1" height="16"/>
+              </svg></div>
+        </div>
+      </div>
+      <svg class="zz" aria-hidden="true" preserveAspectRatio="none"><defs><pattern id="zzBot" width="15" height="9" patternUnits="userSpaceOnUse"><path d="M0 0 L7.5 8 L15 0 Z" fill="#232323"/></pattern></defs><rect width="100%" height="9" fill="url(#zzBot)"/></svg>
+    </div>
+  </div>
+</section>

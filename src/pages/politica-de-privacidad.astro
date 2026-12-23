@@ -1,0 +1,91 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+---
+<BaseLayout
+  title="Política de privacidad · 4THIS"
+  description="Política de privacidad y protección de datos personales (RGPD y LOPDGDD) de 4THIS Digital Marketing Agency, S.L."
+  canonicalPath="/politica-de-privacidad"
+>
+  <SiteHeader isHome={false} />
+
+  <main class="legal-main">
+    <div class="container">
+      <div class="legal-header">
+        <a class="legal-back" href="/">← Volver a 4THIS</a>
+        <div><span class="kicker">PROTECCIÓN DE DATOS · RGPD Y LOPDGDD</span></div>
+        <h1 class="legal-h1">Política de <span class="serif-it cobalt">privacidad</span></h1>
+        <p class="legal-updated">Última actualización: 23 de diciembre de 2026</p>
+      </div>
+
+      <article class="legal-card">
+        <section class="legal-section">
+          <h2>1. Responsable del tratamiento</h2>
+          <ul>
+            <li><strong>Responsable:</strong> 4THIS Digital Marketing Agency, S.L. (4THIS)</li>
+            <li><strong>NIF:</strong> B26649665</li>
+            <li><strong>Domicilio:</strong> Avenida del Cardenal Herrera Oria 63, planta 4, puerta 2, 28034 Madrid, España</li>
+            <li><strong>Email de privacidad y contacto:</strong> <a href="mailto:hola@4thisagency.com">hola@4thisagency.com</a></li>
+            <li><strong>Teléfono:</strong> <a href="tel:+34663951715">+34 663 951 715</a></li>
+          </ul>
+        </section>
+
+        <section class="legal-section">
+          <h2>2. Datos que recogemos y finalidad</h2>
+          <p>
+            A través del formulario de contacto de este sitio web recogemos los datos necesarios para atender tu consulta: nombre, correo electrónico, web o perfil de Instagram (opcional), área prioritaria seleccionada y, si decides incluirlo, una breve descripción de tu proyecto (opcional).
+          </p>
+          <p>
+            Tratamos estos datos exclusivamente para responder a tu solicitud de información, preparar una propuesta comercial si la pides y mantener la comunicación derivada de tu consulta. No enviamos comunicaciones comerciales no solicitadas ni cedemos datos a terceros con fines publicitarios.
+          </p>
+        </section>
+
+        <section class="legal-section">
+          <h2>3. Cómo se procesa el formulario y qué se guarda</h2>
+          <p>
+            Al enviar el formulario, los datos se validan en el servidor del sitio web alojado en Vercel. Este sitio web no dispone de base de datos propia ni almacena tus datos en el servidor web.
+          </p>
+          <ul>
+            <li><strong>Cuando el envío directo por correo está activo:</strong> el servidor remite los datos de tu consulta por correo electrónico a <a href="mailto:hola@4thisagency.com">hola@4thisagency.com</a> a través de Resend para que podamos responderte.</li>
+            <li><strong>Cuando el envío directo no está activo:</strong> tras validar los datos, la web prepara un borrador de correo en tu propia aplicación de correo dirigido a <a href="mailto:hola@4thisagency.com">hola@4thisagency.com</a>. En ese caso, tus datos solo se envían cuando pulsas enviar en tu programa de correo.</li>
+          </ul>
+          <p>
+            Una vez recibido tu correo en <a href="mailto:hola@4thisagency.com">hola@4thisagency.com</a>, los datos se conservan únicamente en nuestro buzón de correo electrónico durante el tiempo necesario para gestionar tu consulta y los plazos legales aplicables.
+          </p>
+        </section>
+
+        <section class="legal-section">
+          <h2>4. Base jurídica del tratamiento</h2>
+          <p>
+            La base legitimadora es el consentimiento expreso que otorgas al marcar la casilla de aceptación de esta Política de Privacidad antes de enviar el formulario (artículo 6.1.a del Reglamento (UE) 2016/679, RGPD) y, en su caso, la aplicación de medidas precontractuales a petición del interesado (artículo 6.1.b del RGPD).
+          </p>
+        </section>
+
+        <section class="legal-section">
+          <h2>5. Proveedores técnicos</h2>
+          <p>
+            Los datos no se ceden a terceros salvo obligación legal. Para el funcionamiento técnico de la web intervienen únicamente los proveedores estrictamente necesarios:
+          </p>
+          <ul>
+            <li><strong>Alojamiento y validación del formulario:</strong> Vercel Inc.</li>
+            <li><strong>Envío de correo electrónico (cuando esté activo):</strong> Resend.</li>
+            <li><strong>Protección antispam (cuando esté activa):</strong> Cloudflare Turnstile.</li>
+          </ul>
+        </section>
+
+        <section class="legal-section">
+          <h2>6. Tus derechos</h2>
+          <p>
+            Puedes ejercer en cualquier momento tus derechos de acceso, rectificación, supresión, limitación del tratamiento, portabilidad y oposición, así como retirar tu consentimiento, escribiendo a <a href="mailto:hola@4thisagency.com">hola@4thisagency.com</a> con el asunto «Protección de Datos».
+          </p>
+          <p>
+            Asimismo, tienes derecho a presentar una reclamación ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es" target="_blank" rel="noopener noreferrer">www.aepd.es</a>) si consideras que el tratamiento no se ajusta a la normativa vigente.
+          </p>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <SiteFooter isHome={false} />
+</BaseLayout>

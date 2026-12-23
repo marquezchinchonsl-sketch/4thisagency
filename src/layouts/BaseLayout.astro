@@ -1,0 +1,134 @@
+---
+import '../styles/fonts.css';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description,
+  canonicalPath = '/',
+  noindex = false,
+} = Astro.props;
+
+const siteUrl = 'https://www.4thisagency.com';
+const canonicalUrl = canonicalPath === '/' ? `${siteUrl}/` : `${siteUrl}${canonicalPath}`;
+const ogImageUrl = `${siteUrl}/og-image.png`;
+const logoPngUrl = `${siteUrl}/logo-4this-512.png`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${siteUrl}/#website`,
+      name: '4THIS agency',
+      alternateName: ['4THIS', '4thisagency'],
+      url: `${siteUrl}/`,
+      inLanguage: 'es-ES',
+      publisher: { '@id': `${siteUrl}/#organization` },
+    },
+    {
+      '@type': 'Organization',
+      '@id': `${siteUrl}/#organization`,
+      name: '4THIS agency',
+      alternateName: ['4THIS', '4thisagency'],
+      legalName: '4THIS Digital Marketing Agency, S.L.',
+      url: `${siteUrl}/`,
+      logo: logoPngUrl,
+      email: 'hola@4thisagency.com',
+      telephone: '+34 663 951 715',
+      description:
+        'Somos 4THIS, una agencia de marketing y comunicación en Madrid especializada en IA y automatizaciones. Estrategia, creatividad y sistemas propios para hacer crecer tu marca.',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'Avenida del Cardenal Herrera Oria 63, planta 4, puerta 2',
+        postalCode: '28034',
+        addressLocality: 'Madrid',
+        addressCountry: 'ES',
+      },
+      sameAs: [
+        'https://www.instagram.com/4thisagency/',
+        'https://www.tiktok.com/@4thisagency',
+        'https://www.linkedin.com/in/4this-agency-770b163a4/',
+      ],
+    },
+    {
+      '@type': 'ProfessionalService',
+      '@id': `${siteUrl}/#service`,
+      name: '4THIS agency',
+      url: `${siteUrl}/`,
+      image: ogImageUrl,
+      telephone: '+34 663 951 715',
+      email: 'hola@4thisagency.com',
+      areaServed: { '@type': 'Country', name: 'España' },
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'Avenida del Cardenal Herrera Oria 63, planta 4, puerta 2',
+        postalCode: '28034',
+        addressLocality: 'Madrid',
+        addressCountry: 'ES',
+      },
+      openingHoursSpecification: [
+        {
+          '@type': 'OpeningHoursSpecification',
+          dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+          opens: '09:00',
+          closes: '19:00',
+        },
+      ],
+      serviceType: [
+        'Estrategia y marca',
+        'Contenido y redes con IA',
+        'Webs, landings y campañas',
+        'IA y automatizaciones a medida',
+      ],
+    },
+  ],
+};
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-48x48.png" type="image/png" sizes="48x48" />
+    <link rel="icon" href="/favicon-192x192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+    <meta name="theme-color" content="#F2F3F5" />
+
+    <link rel="preload" href="/fonts/poppins-700-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/poppins-400-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/instrument-serif-400-italic-latin.woff2" as="font" type="font/woff2" crossorigin />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content="4THIS agency" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body id="top">
+    <slot />
+  </body>
+</html>

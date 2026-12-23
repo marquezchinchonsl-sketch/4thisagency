@@ -1,0 +1,37 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "cleanUrls": false,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/aviso_legal", "destination": "/aviso-legal", "statusCode": 301 },
+    { "source": "/aviso_legal.html", "destination": "/aviso-legal", "statusCode": 301 },
+    { "source": "/politica_privacidad", "destination": "/politica-de-privacidad", "statusCode": 301 },
+    { "source": "/politica_privacidad.html", "destination": "/politica-de-privacidad", "statusCode": 301 },
+    { "source": "/politica_cookies", "destination": "/politica-de-cookies", "statusCode": 301 },
+    { "source": "/politica_cookies.html", "destination": "/politica-de-cookies", "statusCode": 301 }
+  ],
+  "headers": [
+    {
+      "source": "/fonts/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+      ]
+    }
+  ]
+}
