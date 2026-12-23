@@ -11,6 +11,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
   description="Somos 4THIS, una agencia de marketing y comunicación en Madrid especializada en IA y automatizaciones. Estrategia, creatividad y sistemas propios para hacer crecer tu marca."
   canonicalPath="/"
 >
+  <script is:inline>document.documentElement.classList.add('js');</script>
   <SiteHeader isHome={true} />
 
   <main>
@@ -32,15 +33,15 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
 
         <div class="studio-stage studio-frame" id="estudioStage">
           <div class="frame-bar">
-            <span>4THIS STUDIO · MADRID</span>
+            <span>4THIS AGENCY · MADRID</span>
             <span class="frame-live"><span class="dot-cobalt" aria-hidden="true"></span>EN ACTIVO</span>
           </div>
 
           <div class="stage-canvas">
-            <img class="stage-img" src="/assets/estudio-lucia-adrian-3d.webp" alt="Estudio 4THIS en Madrid: Lucía y Adrián en su mesa de trabajo 3D mate editorial" width="1280" height="720" fetchpriority="high" decoding="async" />
+            <img class="stage-img" src="/assets/estudio-lucia-adrian-3d.webp" alt="Lucía y Adrián, de 4THIS agency, en su mesa de trabajo en Madrid" width="1280" height="720" fetchpriority="high" decoding="async" />
             <div class="ai-pulse-bar" aria-hidden="true"><div class="ai-pulse-fill"></div></div>
-            <div class="ai-status-toast" id="aiToast" role="status" aria-live="polite"><span class="dot-blue" aria-hidden="true"></span><span id="aiToastText">Flujo IA activo · ordenando piezas…</span></div>
-            <div class="clean-stamp" id="cleanStamp" aria-live="polite"><span aria-hidden="true">✓</span><span>Flujo completado · Listo para publicar</span></div>
+            <div class="ai-status-toast" id="aiToast" aria-hidden="true"><span class="dot-blue"></span><span id="aiToastText">Flujo IA activo · ordenando piezas…</span></div>
+            <div class="clean-stamp" id="cleanStamp"><span aria-hidden="true">✓</span><span>Flujo completado · Listo para publicar</span></div>
 
             <div class="chaos-card chaos-1" id="chaos1"><div class="chaos-title">Informes manuales</div><div class="chaos-meta">Datos dispersos cada lunes</div></div>
             <div class="chaos-card chaos-2" id="chaos2"><div class="chaos-title">Calendario sin orden</div><div class="chaos-meta">Entregas y fechas por coordinar</div></div>
@@ -52,20 +53,18 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
               <div class="clean-piece"><img src="/assets/ref2-s4.webp" alt="Calendario editorial 4THIS" width="540" height="675" loading="lazy" decoding="async" /><div class="clean-piece-cap"><span>Calendario</span><span class="ok">OK</span></div></div>
             </div>
 
-            <div class="trash-bin" id="trashBin" aria-live="polite"><span aria-hidden="true">✓</span><span id="trashCount">Automatizadas · 0</span></div>
+            <div class="trash-bin" id="trashBin"><span aria-hidden="true">✓</span><span id="trashCount">3 tareas automatizadas</span></div>
           </div>
 
           <div class="frame-dock">
-            <p class="dock-hint" id="dockHint">Pulsa para activar el flujo de IA y transformar tareas repetitivas en piezas listas.</p>
-            <div class="dock-center">
-              <button type="button" class="btn-reset" id="btnReset">Ver de nuevo</button>
-              <button type="button" class="btn-activar-flujo" id="btnActivarFlujo"><span id="btnLabel">ACTIVAR FLUJO IA</span></button>
-            </div>
-          </div>
-
-          <div class="frame-foot">
-            <span>LUCÍA &amp; ADRIÁN</span>
-            <span>CREATIVIDAD · IA Y SISTEMAS</span>
+            <p class="dock-hint" id="dockHint">
+              <span class="dock-hint-sizer" aria-hidden="true">
+                <span>Organizando informes, calendario y revisiones en un solo sistema…</span>
+                <span>Listo: piezas editoriales reales preparadas para publicar con orden.</span>
+              </span>
+              <span class="dock-hint-text" id="dockHintText">Listo: piezas editoriales reales preparadas para publicar con orden.</span>
+            </p>
+            <p class="sr-only" id="heroStatus" role="status" aria-live="polite"></p>
           </div>
         </div>
       </div>
@@ -82,40 +81,81 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
           </h2>
         </div>
 
-        <div class="pain-grid">
-          <div class="pain-tabs" role="tablist" aria-label="Objetivos habituales">
-            <button type="button" class="pain-tab active" role="tab" aria-selected="true" aria-controls="painPanel" data-pain="0">
+        <div class="pain-grid" id="painGrid">
+          <article class="pain-item">
+            <button type="button" class="pain-tab active" data-pain="0" aria-pressed="true">
               <span class="pain-tab-num">01 · CONTENIDO</span>
               <span class="pain-tab-title">«Queremos publicar con más constancia»</span>
             </button>
-            <button type="button" class="pain-tab" role="tab" aria-selected="false" aria-controls="painPanel" data-pain="1">
+            <div class="pain-panel is-active" id="painPanel0">
+              <div>
+                <div class="pain-col-label">Situación habitual</div>
+                <p class="pain-today">
+                  Entre el día a día cuesta mantener un calendario fijo, alinear textos y diseño y sacar piezas que reflejen de verdad el nivel de la marca.
+                </p>
+              </div>
+              <div>
+                <div class="pain-col-label solution">Cómo lo trabajamos en 4THIS</div>
+                <p class="pain-4this">
+                  Diseñamos un sistema editorial completo que combina estrategia, dirección creativa y flujos propios con IA para publicar cada semana con coherencia y calidad.
+                </p>
+              </div>
+              <div class="pain-footer">
+                <span class="result-chip">Marca reconocible + ritmo semanal</span>
+                <a class="btn-link" href="#contacto">Aplicarlo a mi marca</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="pain-item">
+            <button type="button" class="pain-tab" data-pain="1" aria-pressed="false">
               <span class="pain-tab-num">02 · CAPTACIÓN</span>
               <span class="pain-tab-title">«Queremos convertir mejor los contactos»</span>
             </button>
-            <button type="button" class="pain-tab" role="tab" aria-selected="false" aria-controls="painPanel" data-pain="2">
+            <div class="pain-panel" id="painPanel1">
+              <div>
+                <div class="pain-col-label">Situación habitual</div>
+                <p class="pain-today">
+                  Llegan consultas desde la web, Instagram o campañas, pero sin un seguimiento ágil es fácil perder oportunidades valiosas.
+                </p>
+              </div>
+              <div>
+                <div class="pain-col-label solution">Cómo lo trabajamos en 4THIS</div>
+                <p class="pain-4this">
+                  Creamos landings orientadas a conversión, campañas bien medidas y automatizaciones (CRM, ManyChat, email y avisos) para responder a tiempo a cada cliente potencial.
+                </p>
+              </div>
+              <div class="pain-footer">
+                <span class="result-chip">Captación ordenada + respuesta ágil</span>
+                <a class="btn-link" href="#contacto">Aplicarlo a mi marca</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="pain-item">
+            <button type="button" class="pain-tab" data-pain="2" aria-pressed="false">
               <span class="pain-tab-num">03 · TIEMPO</span>
               <span class="pain-tab-title">«Dedicamos demasiadas horas a tareas mecánicas»</span>
             </button>
-          </div>
-
-          <div class="pain-panel" id="painPanel" role="tabpanel" aria-live="polite">
-            <div>
-              <div class="pain-col-label">Situación habitual</div>
-              <p class="pain-today" id="painToday">
-                Entre el día a día cuesta mantener un calendario fijo, alinear textos y diseño y sacar piezas que reflejen de verdad el nivel de la marca.
-              </p>
+            <div class="pain-panel" id="painPanel2">
+              <div>
+                <div class="pain-col-label">Situación habitual</div>
+                <p class="pain-today">
+                  Reportes manuales, datos repartidos entre herramientas y procesos repetitivos que restan foco a las decisiones importantes.
+                </p>
+              </div>
+              <div>
+                <div class="pain-col-label solution">Cómo lo trabajamos en 4THIS</div>
+                <p class="pain-4this">
+                  Desarrollamos automatizaciones a medida e IA aplicada a tus procesos de marketing y comunicación para que tu equipo recupere tiempo cada semana.
+                </p>
+              </div>
+              <div class="pain-footer">
+                <span class="result-chip">Horas recuperadas cada semana</span>
+                <a class="btn-link" href="#contacto">Aplicarlo a mi marca</a>
+              </div>
             </div>
-            <div>
-              <div class="pain-col-label solution">Cómo lo trabajamos en 4THIS</div>
-              <p class="pain-4this" id="painSolution">
-                Diseñamos un sistema editorial completo que combina estrategia, dirección creativa y flujos propios con IA para publicar cada semana con coherencia y calidad.
-              </p>
-            </div>
-            <div class="pain-footer">
-              <span class="result-chip" id="painChip">Marca reconocible + ritmo semanal</span>
-              <a class="btn-link" href="#contacto">Aplicarlo a mi marca</a>
-            </div>
-          </div>
+          </article>
         </div>
       </div>
     </section>
@@ -164,55 +204,85 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
           <h2 class="sec-h2">Cuatro áreas para hacer crecer tu <span class="serif-it cobalt">marca.</span></h2>
         </div>
 
-        <div class="services-layout">
-          <div class="service-list" role="tablist" aria-label="Servicios de 4THIS">
-            <button type="button" class="service-item active" role="tab" aria-selected="true" data-service="0">
-              <span class="service-num">01</span>
-              <span>
-                <span class="service-title" style="display:block;">Estrategia y marca</span>
-                <span class="service-desc" style="display:block;">Posicionamiento, identidad visual y tono de voz para que tu marca comunique con claridad y se reconozca desde el primer vistazo.</span>
-              </span>
-            </button>
-            <button type="button" class="service-item" role="tab" aria-selected="false" data-service="1">
-              <span class="service-num">02</span>
-              <span>
-                <span class="service-title" style="display:block;">Contenido y redes con IA</span>
-                <span class="service-desc" style="display:block;">Dirección creativa, calendario editorial y producción de piezas con criterio de marca para publicar con constancia y coherencia.</span>
-              </span>
-            </button>
-            <button type="button" class="service-item" role="tab" aria-selected="false" data-service="2">
-              <span class="service-num">03</span>
-              <span>
-                <span class="service-title" style="display:block;">Webs, landings y campañas</span>
-                <span class="service-desc" style="display:block;">Páginas pensadas para convertir y campañas en Meta, Google y LinkedIn con seguimiento claro desde el primer día.</span>
-              </span>
-            </button>
-            <button type="button" class="service-item" role="tab" aria-selected="false" data-service="3">
-              <span class="service-num">04</span>
-              <span>
-                <span class="service-title" style="display:block;">IA y automatizaciones a medida</span>
-                <span class="service-desc" style="display:block;">Sistemas propios para contenidos, gestión de leads, CRM y reporting que ordenan tu operativa diaria y te devuelven tiempo.</span>
-              </span>
-            </button>
-          </div>
+        <div class="services-pin" id="servicesPin">
+          <div class="services-sticky" id="servicesSticky">
+            <div class="services-layout">
+              <div class="service-list" aria-label="Servicios de 4THIS">
+                <button type="button" class="service-item active" data-service="0" aria-current="true">
+                  <span class="service-num">01</span>
+                  <span>
+                    <span class="service-title" style="display:block;">Estrategia y marca</span>
+                    <span class="service-desc" style="display:block;">Posicionamiento, identidad visual y tono de voz para que tu marca comunique con claridad y se reconozca desde el primer vistazo.</span>
+                  </span>
+                </button>
+                <button type="button" class="service-item" data-service="1">
+                  <span class="service-num">02</span>
+                  <span>
+                    <span class="service-title" style="display:block;">Contenido y redes con IA</span>
+                    <span class="service-desc" style="display:block;">Dirección creativa, calendario editorial y producción de piezas con criterio de marca para publicar con constancia y coherencia.</span>
+                  </span>
+                </button>
+                <button type="button" class="service-item" data-service="2">
+                  <span class="service-num">03</span>
+                  <span>
+                    <span class="service-title" style="display:block;">Webs, landings y campañas</span>
+                    <span class="service-desc" style="display:block;">Páginas pensadas para convertir y campañas en Meta, Google y LinkedIn con seguimiento claro desde el primer día.</span>
+                  </span>
+                </button>
+                <button type="button" class="service-item" data-service="3">
+                  <span class="service-num">04</span>
+                  <span>
+                    <span class="service-title" style="display:block;">IA y automatizaciones a medida</span>
+                    <span class="service-desc" style="display:block;">Sistemas propios para contenidos, gestión de leads, CRM y reporting que ordenan tu operativa diaria y te devuelven tiempo.</span>
+                  </span>
+                </button>
+              </div>
 
-          <aside class="service-showcase" aria-live="polite">
-            <div class="showcase-meta">
-              <span>PIEZA REAL · 4THIS</span>
-              <span class="tag" id="serviceTag">01 · ESTRATEGIA Y MARCA</span>
+              <aside class="service-showcase">
+                <div class="showcase-meta">
+                  <span>PIEZA REAL · 4THIS</span>
+                  <span class="tag" id="serviceTag">01 · ESTRATEGIA Y MARCA</span>
+                </div>
+                <div class="showcase-img-wrap">
+                  <img class="service-img is-active" data-service-img="0" src="/assets/hola-c.webp" alt="Vista previa real de trabajo 4THIS: Estrategia y marca" width="540" height="675" decoding="async" />
+                  <img class="service-img" data-service-img="1" src="/assets/ref2-s1.webp" alt="" width="540" height="675" loading="lazy" decoding="async" />
+                  <img class="service-img" data-service-img="2" src="/assets/ref2-s4.webp" alt="" width="540" height="675" loading="lazy" decoding="async" />
+                  <img class="service-img" data-service-img="3" src="/assets/ref2-s6.webp" alt="" width="540" height="675" loading="lazy" decoding="async" />
+                </div>
+              </aside>
             </div>
-            <div class="showcase-img-wrap">
-              <img
-                id="serviceImg"
-                src="/assets/hola-c.webp"
-                alt="Vista previa real de trabajo 4THIS: Estrategia y marca"
-                width="540"
-                height="675"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-          </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOQUE: Cómo empezamos en 3 pasos -->
+    <section class="sec" id="como-empezamos">
+      <div class="container">
+        <div class="sec-head">
+          <span class="kicker">CÓMO EMPEZAMOS</span>
+          <h2 class="sec-h2">Tres pasos claros para ponernos en <span class="serif-it cobalt">marcha.</span></h2>
+        </div>
+        <div class="steps-timeline" id="stepsStrip">
+          <div class="step-line" aria-hidden="true"><span class="step-line-fill"></span></div>
+          <div class="step-vline" aria-hidden="true"><span class="step-vline-seg"></span><span class="step-vline-seg"></span></div>
+          <ol class="steps-strip">
+            <li class="step-item">
+              <span class="step-num">01</span>
+              <h3 class="step-title">Conversación inicial</h3>
+              <p class="step-desc">Hablamos 20 minutos para entender tu punto de partida, tus objetivos y qué necesita tu marca ahora mismo.</p>
+            </li>
+            <li class="step-item">
+              <span class="step-num">02</span>
+              <h3 class="step-title">Propuesta concreta</h3>
+              <p class="step-desc">Te presentamos un plan claro con alcance, entregables y plazos definidos antes de empezar.</p>
+            </li>
+            <li class="step-item">
+              <span class="step-num">03</span>
+              <h3 class="step-title">Arranque ordenado</h3>
+              <p class="step-desc">Nos ponemos en marcha con calendario compartido y seguimiento directo con el equipo que ejecuta el proyecto.</p>
+            </li>
+          </ol>
         </div>
       </div>
     </section>
@@ -220,7 +290,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
     <TicketEstudio />
 
     <!-- BLOQUE 5: Detrás de 4THIS -->
-    <section class="sec" id="quienes-somos" style="padding-top: 24px;">
+    <section class="sec" id="quienes-somos">
       <div class="container">
         <div class="team-grid">
           <div class="team-photo-card">
@@ -235,7 +305,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
             <div class="team-roles">
               <div class="team-role">
                 <strong>Lucía</strong>
-                <span>Marketing, comunicación y dirección creativa</span>
+                <span>Marketing y comunicación</span>
               </div>
               <div class="team-role">
                 <strong>Adrián</strong>
@@ -260,36 +330,8 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
       </div>
     </section>
 
-    <!-- BLOQUE: Cómo empezamos en 3 pasos -->
-    <section class="sec" id="como-empezamos" style="padding-top: 24px;">
-      <div class="container">
-        <div class="sec-head">
-          <span class="kicker">CÓMO EMPEZAMOS</span>
-          <h2 class="sec-h2">Tres pasos claros para ponernos en <span class="serif-it cobalt">marcha.</span></h2>
-        </div>
-        <ol class="steps-strip">
-          <li class="step-item">
-            <span class="step-num">01</span>
-            <h3 class="step-title">Conversación inicial</h3>
-            <p class="step-desc">Hablamos 20 minutos para entender tu punto de partida, tus objetivos y qué necesita tu marca ahora mismo.</p>
-          </li>
-          <li class="step-item">
-            <span class="step-num">02</span>
-            <h3 class="step-title">Propuesta concreta</h3>
-            <p class="step-desc">Te presentamos un plan claro con alcance, entregables y plazos definidos antes de empezar.</p>
-          </li>
-          <li class="step-item">
-            <span class="step-num">03</span>
-            <h3 class="step-title">Arranque ordenado</h3>
-            <p class="step-desc">Nos ponemos en marcha con calendario compartido y seguimiento directo con el equipo que ejecuta el proyecto.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
     <!-- BLOQUE 6: Cierre oscuro #232323 plano -->
     <section class="closing-dark" id="contacto">
-      <div class="cobalt-stripe-band" aria-hidden="true"></div>
       <div class="container closing-inner">
         <div>
           <span class="kicker on-dark">CONTACTO</span>
@@ -369,165 +411,540 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
 
   <script is:inline>
     (function () {
-      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let reducedMotion = motionQuery.matches;
+      const fineHover = window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 961px)');
+      const headerOffset = () => {
+        const header = document.querySelector('.site-header');
+        return (header ? header.getBoundingClientRect().height : 76) + 12;
+      };
 
-      // 1. Hero interactive stage: ACTIVAR FLUJO IA
+      // 1. Hero: loop while the frame is in view
       const stage = document.getElementById('estudioStage');
-      const btn = document.getElementById('btnActivarFlujo');
-      const btnLabel = document.getElementById('btnLabel');
-      const btnReset = document.getElementById('btnReset');
       const trashBin = document.getElementById('trashBin');
       const trashCount = document.getElementById('trashCount');
-      const aiToastText = document.getElementById('aiToastText');
-      const dockHint = document.getElementById('dockHint');
-      let busy = false;
-      let timers = [];
+      const dockHintText = document.getElementById('dockHintText');
+      const heroStatus = document.getElementById('heroStatus');
+      const pulseFill = stage?.querySelector('.ai-pulse-fill');
+      const HERO_READY = 'Listo: piezas editoriales reales preparadas para publicar con orden.';
+      const HERO_WORKING = 'Organizando informes, calendario y revisiones en un solo sistema…';
+      const HERO_HOLD = 6000;
+      const HERO_RESET = 700;
+      let heroAnnounced = false;
+      let heroLooping = false;
+      let heroInView = false;
+      let heroHover = false;
+      let heroPaused = false;
+      let heroTimer = 0;
+      let heroRemain = 0;
+      let heroMark = 0;
+      let heroNext = null;
+      let heroCycle = 0;
 
-      function clearTimers() {
-        timers.forEach(clearTimeout);
-        timers = [];
+      function heroAnimations() {
+        return stage ? stage.getAnimations({ subtree: true }) : [];
       }
 
-      function finishClean() {
-        stage.classList.remove('is-cleaning');
+      function finishHero(announce) {
+        if (!stage) return;
+        stage.classList.remove('is-playing', 'is-sorting', 'is-resetting', 'is-reset-in', 'sort-1', 'sort-2', 'sort-3');
         stage.classList.add('is-clean');
-        btn.classList.add('is-done');
-        btnLabel.textContent = 'FLUJO ACTIVO · LISTO';
-        trashCount.textContent = '3 tareas automatizadas';
-        aiToastText.textContent = 'Flujo IA completado · 3 piezas listas';
-        dockHint.textContent = 'Listo: piezas editoriales reales preparadas para publicar con orden.';
-        btnReset.classList.add('visible');
-        busy = false;
-      }
-
-      function activarFlujo() {
-        if (busy || stage.classList.contains('is-clean')) return;
-        if (reducedMotion) {
-          finishClean();
-          return;
+        if (trashCount) trashCount.textContent = '3 tareas automatizadas';
+        if (dockHintText) dockHintText.textContent = HERO_READY;
+        if (announce && !heroAnnounced && heroStatus) {
+          heroAnnounced = true;
+          heroStatus.textContent = HERO_READY;
         }
-        busy = true;
-        btn.classList.add('is-pressed');
-        btnLabel.textContent = 'OPTIMIZANDO FLUJO…';
-        aiToastText.textContent = 'Flujo IA activo · ordenando piezas…';
-        dockHint.textContent = 'Organizando informes, calendario y revisiones en un solo sistema…';
-        stage.classList.add('is-cleaning');
-
-        timers.push(setTimeout(() => btn.classList.remove('is-pressed'), 220));
-        timers.push(setTimeout(() => {
-          trashBin.classList.add('chomp');
-          trashCount.textContent = 'Automatizadas · 1';
-          setTimeout(() => trashBin.classList.remove('chomp'), 190);
-        }, 680));
-        timers.push(setTimeout(() => {
-          trashBin.classList.add('chomp');
-          trashCount.textContent = 'Automatizadas · 2';
-          setTimeout(() => trashBin.classList.remove('chomp'), 190);
-        }, 900));
-        timers.push(setTimeout(() => {
-          trashBin.classList.add('chomp');
-          setTimeout(() => trashBin.classList.remove('chomp'), 240);
-          finishClean();
-        }, 1150));
       }
 
-      function resetFlujo() {
-        clearTimers();
-        busy = false;
-        stage.classList.remove('is-cleaning', 'is-clean');
-        btn.classList.remove('is-pressed', 'is-done');
-        btnLabel.textContent = 'ACTIVAR FLUJO IA';
-        trashCount.textContent = 'Automatizadas · 0';
-        dockHint.textContent = 'Pulsa para activar el flujo de IA y transformar tareas repetitivas en piezas listas.';
-        btnReset.classList.remove('visible');
+      function armHero(ms, fn) {
+        heroNext = fn;
+        heroRemain = ms;
+        heroMark = performance.now();
+        heroTimer = window.setTimeout(() => {
+          heroTimer = 0;
+          heroNext = null;
+          fn();
+        }, ms);
       }
 
-      btn?.addEventListener('click', activarFlujo);
-      btnReset?.addEventListener('click', resetFlujo);
+      function pauseHero() {
+        if (!heroLooping || heroPaused || reducedMotion) return;
+        heroPaused = true;
+        if (heroTimer) {
+          heroRemain = Math.max(0, heroRemain - (performance.now() - heroMark));
+          window.clearTimeout(heroTimer);
+          heroTimer = 0;
+        }
+        heroAnimations().forEach((animation) => animation.pause());
+      }
 
-      // 2. Pain selector
-      const pains = [
-        {
-          today: 'Entre el día a día cuesta mantener un calendario fijo, alinear textos y diseño y sacar piezas que reflejen de verdad el nivel de la marca.',
-          sol: 'Diseñamos un sistema editorial completo que combina estrategia, dirección creativa y flujos propios con IA para publicar cada semana con coherencia y calidad.',
-          chip: 'Marca reconocible + ritmo semanal',
-        },
-        {
-          today: 'Llegan consultas desde la web, Instagram o campañas, pero sin un seguimiento ágil es fácil perder oportunidades valiosas.',
-          sol: 'Creamos landings orientadas a conversión, campañas bien medidas y automatizaciones (CRM, ManyChat, email y avisos) para responder a tiempo a cada cliente potencial.',
-          chip: 'Captación ordenada + respuesta ágil',
-        },
-        {
-          today: 'Reportes manuales, datos repartidos entre herramientas y procesos repetitivos que restan foco a las decisiones importantes.',
-          sol: 'Desarrollamos automatizaciones a medida e IA aplicada a tus procesos de marketing y comunicación para que tu equipo recupere tiempo cada semana.',
-          chip: 'Horas recuperadas cada semana',
-        },
-      ];
+      function resumeHero() {
+        if (!heroPaused || document.hidden || !heroInView || heroHover || reducedMotion) return;
+        heroPaused = false;
+        heroAnimations().forEach((animation) => animation.play());
+        if (heroNext) armHero(heroRemain, heroNext);
+      }
 
-      const painTabs = document.querySelectorAll('.pain-tab');
-      const painPanel = document.getElementById('painPanel');
-      const painToday = document.getElementById('painToday');
-      const painSolution = document.getElementById('painSolution');
-      const painChip = document.getElementById('painChip');
+      function syncHeroPause() {
+        if (!heroLooping || reducedMotion) return;
+        if (document.hidden || !heroInView || heroHover) pauseHero();
+        else resumeHero();
+      }
+
+      function beginHeroCycle() {
+        if (!stage || reducedMotion) return;
+        const cycle = ++heroCycle;
+        stage.classList.remove('is-clean', 'is-resetting', 'is-reset-in', 'sort-1', 'sort-2', 'sort-3');
+        stage.classList.add('is-playing', 'is-sorting');
+        if (pulseFill) {
+          pulseFill.style.transition = 'none';
+          pulseFill.style.width = '0%';
+          pulseFill.style.opacity = '1';
+          void pulseFill.offsetWidth;
+          pulseFill.style.transition = '';
+          pulseFill.style.width = '';
+        }
+        if (trashCount) trashCount.textContent = 'Automatizadas · 0';
+        if (dockHintText) dockHintText.textContent = HERO_WORKING;
+        trashBin?.classList.remove('chomp');
+
+        armHero(1100, () => {
+          if (cycle !== heroCycle) return;
+          stage.classList.add('sort-1');
+          trashBin?.classList.add('chomp');
+          if (trashCount) trashCount.textContent = 'Automatizadas · 1';
+          armHero(190, () => {
+            trashBin?.classList.remove('chomp');
+            armHero(610, () => {
+              if (cycle !== heroCycle) return;
+              stage.classList.add('sort-2');
+              trashBin?.classList.add('chomp');
+              if (trashCount) trashCount.textContent = 'Automatizadas · 2';
+              armHero(190, () => {
+                trashBin?.classList.remove('chomp');
+                armHero(610, () => {
+                  if (cycle !== heroCycle) return;
+                  stage.classList.add('sort-3');
+                  trashBin?.classList.add('chomp');
+                  armHero(240, () => {
+                    trashBin?.classList.remove('chomp');
+                    armHero(460, () => {
+                      if (cycle !== heroCycle) return;
+                      finishHero(true);
+                      armHero(HERO_HOLD, () => {
+                        if (cycle !== heroCycle) return;
+                        stage.classList.add('is-resetting');
+                        armHero(360, () => {
+                          if (cycle !== heroCycle) return;
+                          stage.classList.remove('is-clean', 'is-sorting', 'sort-1', 'sort-2', 'sort-3');
+                          stage.classList.add('is-playing', 'is-reset-in');
+                          if (pulseFill) {
+                            pulseFill.style.transition = 'none';
+                            pulseFill.style.width = '0%';
+                          }
+                          armHero(HERO_RESET - 360, () => {
+                            if (cycle !== heroCycle) return;
+                            beginHeroCycle();
+                          });
+                        });
+                      });
+                    });
+                  });
+                });
+              });
+            });
+          });
+        });
+      }
+
+      function startHeroLoop() {
+        if (!stage || heroLooping || reducedMotion) return;
+        heroLooping = true;
+        beginHeroCycle();
+        syncHeroPause();
+      }
+
+      function stopHeroLoop(showFinal) {
+        heroLooping = false;
+        heroPaused = false;
+        heroCycle += 1;
+        if (heroTimer) window.clearTimeout(heroTimer);
+        heroTimer = 0;
+        heroNext = null;
+        if (showFinal) finishHero(false);
+      }
+
+      if (stage) {
+        if (reducedMotion) {
+          finishHero(false);
+        } else {
+          stage.classList.remove('is-clean');
+          stage.classList.add('is-playing');
+          if (trashCount) trashCount.textContent = 'Automatizadas · 0';
+          if (dockHintText) dockHintText.textContent = HERO_WORKING;
+          const heroIo = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              heroInView = entry.isIntersecting && entry.intersectionRatio >= 0.4;
+              if (heroInView && !heroLooping) startHeroLoop();
+              else syncHeroPause();
+            });
+          }, { threshold: [0, 0.4, 0.6] });
+          heroIo.observe(stage);
+          document.addEventListener('visibilitychange', syncHeroPause);
+          const hoverMq = window.matchMedia('(hover: hover) and (pointer: fine)');
+          stage.addEventListener('pointerenter', (event) => {
+            if (event.pointerType !== 'mouse' || !hoverMq.matches) return;
+            heroHover = true;
+            syncHeroPause();
+          });
+          stage.addEventListener('pointerleave', (event) => {
+            if (event.pointerType !== 'mouse') return;
+            heroHover = false;
+            syncHeroPause();
+          });
+        }
+        motionQuery.addEventListener('change', () => {
+          reducedMotion = motionQuery.matches;
+          if (reducedMotion) stopHeroLoop(true);
+          else if (heroInView) startHeroLoop();
+        });
+      }
+
+      // 2. Pain selector: hover on fine pointers, stacked cards on touch / no-JS
+      const painGrid = document.getElementById('painGrid');
+      const painTabs = Array.from(document.querySelectorAll('.pain-tab'));
+      const painPanels = Array.from(document.querySelectorAll('.pain-panel'));
+      let painHoverTimer = 0;
+      let painMode = '';
+
+      function setPain(idx) {
+        painTabs.forEach((tab, i) => {
+          const active = i === idx;
+          tab.classList.toggle('active', active);
+          tab.setAttribute('aria-pressed', String(active));
+          if (painMode === 'tabs') tab.setAttribute('aria-selected', String(active));
+        });
+        painPanels.forEach((panel, i) => {
+          panel.classList.toggle('is-active', i === idx);
+        });
+      }
+
+      function applyPainMode() {
+        if (!painGrid) return;
+        const tabsMode = fineHover.matches;
+        painMode = tabsMode ? 'tabs' : 'stack';
+        painGrid.classList.toggle('is-tabs', tabsMode);
+        painGrid.classList.toggle('is-stack', !tabsMode);
+        if (tabsMode) {
+          painGrid.setAttribute('role', 'tablist');
+          painGrid.setAttribute('aria-label', 'Objetivos habituales');
+          painTabs.forEach((tab, i) => {
+            tab.id = 'painTab' + i;
+            tab.setAttribute('role', 'tab');
+            tab.setAttribute('aria-controls', 'painPanel' + i);
+            tab.setAttribute('aria-selected', tab.classList.contains('active') ? 'true' : 'false');
+            tab.removeAttribute('aria-pressed');
+          });
+          painPanels.forEach((panel, i) => {
+            panel.setAttribute('role', 'tabpanel');
+            panel.setAttribute('aria-labelledby', 'painTab' + i);
+            panel.hidden = false;
+          });
+          const activeIndex = painTabs.findIndex((tab) => tab.classList.contains('active'));
+          setPain(activeIndex >= 0 ? activeIndex : 0);
+        } else {
+          clearTimeout(painHoverTimer);
+          painGrid.removeAttribute('role');
+          painGrid.removeAttribute('aria-label');
+          painTabs.forEach((tab) => {
+            tab.removeAttribute('role');
+            tab.removeAttribute('aria-controls');
+            tab.removeAttribute('aria-selected');
+            tab.setAttribute('aria-pressed', tab.classList.contains('active') ? 'true' : 'false');
+          });
+          painPanels.forEach((panel) => {
+            panel.removeAttribute('role');
+            panel.removeAttribute('aria-labelledby');
+            panel.classList.add('is-active');
+          });
+        }
+      }
 
       painTabs.forEach((tab) => {
         tab.addEventListener('click', () => {
+          if (painMode !== 'tabs') return;
+          setPain(Number(tab.getAttribute('data-pain')));
+        });
+        tab.addEventListener('focus', () => {
+          if (painMode !== 'tabs') return;
+          setPain(Number(tab.getAttribute('data-pain')));
+        });
+        tab.addEventListener('mouseenter', () => {
+          if (painMode !== 'tabs') return;
+          clearTimeout(painHoverTimer);
+          painHoverTimer = window.setTimeout(() => {
+            setPain(Number(tab.getAttribute('data-pain')));
+          }, 90);
+        });
+        tab.addEventListener('mouseleave', () => {
+          clearTimeout(painHoverTimer);
+        });
+        tab.addEventListener('keydown', (event) => {
+          if (painMode !== 'tabs') return;
           const idx = Number(tab.getAttribute('data-pain'));
-          painTabs.forEach((t, i) => {
-            const active = i === idx;
-            t.classList.toggle('active', active);
-            t.setAttribute('aria-selected', String(active));
-          });
-          if (reducedMotion) {
-            painToday.textContent = pains[idx].today;
-            painSolution.textContent = pains[idx].sol;
-            painChip.textContent = pains[idx].chip;
-            return;
-          }
-          painPanel.classList.add('switching');
-          setTimeout(() => {
-            painToday.textContent = pains[idx].today;
-            painSolution.textContent = pains[idx].sol;
-            painChip.textContent = pains[idx].chip;
-            painPanel.classList.remove('switching');
-          }, 150);
+          let next = idx;
+          if (event.key === 'ArrowDown' || event.key === 'ArrowRight') next = (idx + 1) % painTabs.length;
+          else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') next = (idx - 1 + painTabs.length) % painTabs.length;
+          else if (event.key === 'Home') next = 0;
+          else if (event.key === 'End') next = painTabs.length - 1;
+          else return;
+          event.preventDefault();
+          setPain(next);
+          painTabs[next].focus();
         });
       });
+      applyPainMode();
+      fineHover.addEventListener('change', applyPainMode);
 
-      // 3. Services 01-04 showcase
+      // 3. Services 01-04: native sticky scroll
       const services = [
-        { tag: '01 · ESTRATEGIA Y MARCA', img: '/assets/hola-c.webp', alt: 'Vista previa real de trabajo 4THIS: Estrategia y marca' },
-        { tag: '02 · CONTENIDO Y REDES CON IA', img: '/assets/ref2-s1.webp', alt: 'Vista previa real de trabajo 4THIS: Contenido y redes con IA' },
-        { tag: '03 · WEBS, LANDINGS Y CAMPAÑAS', img: '/assets/ref2-s4.webp', alt: 'Vista previa real de trabajo 4THIS: Webs, landings y campañas' },
-        { tag: '04 · IA Y AUTOMATIZACIONES', img: '/assets/ref2-s6.webp', alt: 'Vista previa real de trabajo 4THIS: IA y automatizaciones' },
+        { tag: '01 · ESTRATEGIA Y MARCA', alt: 'Vista previa real de trabajo 4THIS: Estrategia y marca' },
+        { tag: '02 · CONTENIDO Y REDES CON IA', alt: 'Vista previa real de trabajo 4THIS: Contenido y redes con IA' },
+        { tag: '03 · WEBS, LANDINGS Y CAMPAÑAS', alt: 'Vista previa real de trabajo 4THIS: Webs, landings y campañas' },
+        { tag: '04 · IA Y AUTOMATIZACIONES', alt: 'Vista previa real de trabajo 4THIS: IA y automatizaciones' },
       ];
-
-      const serviceItems = document.querySelectorAll('.service-item');
-      const serviceImg = document.getElementById('serviceImg');
+      const servicesPin = document.getElementById('servicesPin');
+      const servicesSticky = document.getElementById('servicesSticky');
+      const serviceItems = Array.from(document.querySelectorAll('.service-item'));
+      const serviceImgs = Array.from(document.querySelectorAll('.service-img'));
       const serviceTag = document.getElementById('serviceTag');
+      const SERVICE_STEP = 0.42;
+      let serviceIndex = 0;
+      let servicesPinned = false;
+
+      function preloadServiceImages() {
+        serviceImgs.forEach((img) => {
+          const pre = new Image();
+          pre.src = img.getAttribute('src') || '';
+          img.loading = 'eager';
+        });
+      }
+
+      function setService(idx) {
+        const next = Math.max(0, Math.min(3, idx));
+        if (next === serviceIndex && serviceItems[next]?.classList.contains('active')) {
+          serviceTag.textContent = services[next].tag;
+          return;
+        }
+        serviceIndex = next;
+        serviceItems.forEach((el, i) => {
+          const active = i === next;
+          el.classList.toggle('active', active);
+          if (active) el.setAttribute('aria-current', 'true');
+          else el.removeAttribute('aria-current');
+        });
+        serviceImgs.forEach((img, i) => {
+          const active = i === next;
+          img.classList.toggle('is-active', active);
+          img.alt = active ? services[i].alt : '';
+        });
+        if (serviceTag) serviceTag.textContent = services[next].tag;
+      }
+
+      function isMobileServices() {
+        return window.matchMedia('(max-width: 960px)').matches;
+      }
+
+      function areasGap() {
+        if (window.innerWidth <= 960) return 40;
+        return Math.min(105, Math.max(40, 20 + (window.innerHeight - 671) / 4));
+      }
+
+      function servicesStickyTop() {
+        const header = document.querySelector('.site-header');
+        const headerH = header ? header.getBoundingClientRect().height : 76;
+        const layout = servicesSticky?.querySelector('.services-layout');
+        const blockH = layout ? layout.offsetHeight : (servicesSticky?.offsetHeight || 0);
+        const centerTop = headerH + (window.innerHeight - headerH - blockH) / 2;
+        const hideTitleTop = headerH + areasGap() - 8;
+        return Math.round(Math.min(centerTop, hideTitleTop));
+      }
+
+      function canPinServices() {
+        if (!servicesSticky || isMobileServices()) return false;
+        if (window.innerHeight < 620) return false;
+        const layout = servicesSticky.querySelector('.services-layout');
+        const needed = (layout ? layout.scrollHeight : servicesSticky.scrollHeight) + servicesStickyTop();
+        return window.innerHeight >= needed;
+      }
+
+      function measureServicesPin() {
+        if (!servicesPin || !servicesSticky) return;
+        const shortScreen = window.innerHeight < 620;
+        document.documentElement.style.setProperty('--services-top', `${servicesStickyTop()}px`);
+        servicesPinned = canPinServices();
+        document.documentElement.classList.toggle('services-pinned', servicesPinned);
+        document.documentElement.classList.toggle('services-unpinned', shortScreen || (!isMobileServices() && !servicesPinned));
+        if (!servicesPinned) {
+          servicesPin.style.height = '';
+          return;
+        }
+        const stickyH = servicesSticky.offsetHeight;
+        const step = Math.round(window.innerHeight * SERVICE_STEP);
+        servicesPin.style.height = stickyH + step * 4 + 'px';
+      }
+
+      function updateServicesFromScroll() {
+        if (!servicesPin || !servicesPinned) return;
+        const top = servicesStickyTop();
+        const rect = servicesPin.getBoundingClientRect();
+        const stickyH = servicesSticky.offsetHeight;
+        const travel = Math.max(1, servicesPin.offsetHeight - stickyH);
+        const progressed = Math.min(travel, Math.max(0, top - rect.top));
+        const idx = Math.min(3, Math.floor((progressed / travel) * 4));
+        setService(idx);
+      }
+
+      function scrollToService(idx) {
+        if (!servicesPin) return;
+        if (!servicesPinned) {
+          const item = serviceItems[idx];
+          if (!item) return;
+          const y = item.getBoundingClientRect().top + window.scrollY - headerOffset() - (servicesSticky?.querySelector('.service-showcase')?.offsetHeight || 0) - 8;
+          window.scrollTo({ top: Math.max(0, y), behavior: reducedMotion ? 'auto' : 'smooth' });
+          setService(idx);
+          return;
+        }
+        const stickyH = servicesSticky.offsetHeight;
+        const travel = Math.max(1, servicesPin.offsetHeight - stickyH);
+        const pinTop = servicesPin.getBoundingClientRect().top + window.scrollY;
+        const target = pinTop - servicesStickyTop() + (travel * (idx + 0.15)) / 4;
+        window.scrollTo({ top: Math.max(0, target), behavior: reducedMotion ? 'auto' : 'smooth' });
+      }
 
       serviceItems.forEach((item) => {
         item.addEventListener('click', () => {
-          const idx = Number(item.getAttribute('data-service'));
-          serviceItems.forEach((el, i) => {
-            const active = i === idx;
-            el.classList.toggle('active', active);
-            el.setAttribute('aria-selected', String(active));
-          });
-          serviceTag.textContent = services[idx].tag;
-          if (reducedMotion) {
-            serviceImg.src = services[idx].img;
-            serviceImg.alt = services[idx].alt;
-            return;
-          }
-          serviceImg.style.opacity = '0.35';
-          setTimeout(() => {
-            serviceImg.src = services[idx].img;
-            serviceImg.alt = services[idx].alt;
-            serviceImg.style.opacity = '1';
-          }, 130);
+          scrollToService(Number(item.getAttribute('data-service')));
         });
       });
+
+      if ('requestIdleCallback' in window) {
+        requestIdleCallback(preloadServiceImages, { timeout: 1800 });
+      } else {
+        window.addEventListener('load', preloadServiceImages, { once: true });
+      }
+
+      measureServicesPin();
+      updateServicesFromScroll();
+      updateServicesFromItems();
+      function updateServicesFromItems() {
+        if (servicesPinned) return;
+        const showcase = servicesSticky?.querySelector('.service-showcase');
+        const marker = headerOffset() + ((showcase && getComputedStyle(showcase).position === 'sticky') ? showcase.offsetHeight : 0) + 12;
+        let idx = 0;
+        serviceItems.forEach((item, i) => {
+          if (item.getBoundingClientRect().top <= marker) idx = i;
+        });
+        setService(idx);
+      }
+
+      window.addEventListener('scroll', () => {
+        updateServicesFromScroll();
+        updateServicesFromItems();
+      }, { passive: true });
+      window.addEventListener('resize', () => {
+        measureServicesPin();
+        updateServicesFromScroll();
+        updateServicesFromItems();
+      });
+
+      // 4. Three steps timeline, once
+      const stepsStrip = document.getElementById('stepsStrip');
+      if (stepsStrip) {
+        const stepNums = () => [...stepsStrip.querySelectorAll('.step-num')];
+        const offsetInStrip = (el) => {
+          let top = 0;
+          let left = 0;
+          let node = el;
+          while (node && node !== stepsStrip) {
+            top += node.offsetTop;
+            left += node.offsetLeft;
+            node = node.offsetParent;
+          }
+          return { top, left, width: el.offsetWidth, height: el.offsetHeight };
+        };
+        const placeStepLines = () => {
+          const nums = stepNums();
+          const segs = [...stepsStrip.querySelectorAll('.step-vline-seg')];
+          segs.forEach((seg, i) => {
+            const a = nums[i] ? offsetInStrip(nums[i]) : null;
+            const b = nums[i + 1] ? offsetInStrip(nums[i + 1]) : null;
+            if (!a || !b) return;
+            seg.style.left = `${a.left + a.width / 2 - 1}px`;
+            seg.style.top = `${a.top + a.height}px`;
+            seg.style.height = `${Math.max(0, b.top - (a.top + a.height))}px`;
+          });
+        };
+        placeStepLines();
+        window.addEventListener('resize', placeStepLines);
+
+        const revealSteps = (animate) => {
+          if (stepsStrip.dataset.stepsDone === '1') return;
+          stepsStrip.dataset.stepsDone = '1';
+          placeStepLines();
+          if (!animate) {
+            stepsStrip.classList.remove('will-animate');
+            stepsStrip.classList.add('is-drawn');
+            return;
+          }
+          stepsStrip.classList.add('will-animate');
+          requestAnimationFrame(() => stepsStrip.classList.add('is-drawn'));
+        };
+
+        if (reducedMotion) {
+          revealSteps(false);
+        } else {
+          stepsStrip.classList.add('will-animate');
+          const stepsMobile = () => window.matchMedia('(max-width: 960px)').matches;
+          const stepsReady = () => {
+            const headerH = document.querySelector('.site-header')?.getBoundingClientRect().height || 76;
+            const vh = window.innerHeight;
+            const block = stepsStrip.getBoundingClientRect();
+            if (block.bottom <= headerH + 8) return 'done';
+            if (block.top < headerH - 8 && block.bottom > headerH) return 'done';
+            if (stepsMobile()) {
+              const step1 = stepsStrip.querySelector('.step-item')?.getBoundingClientRect();
+              if (!step1) return false;
+              const fully = step1.top >= headerH - 1 && step1.bottom <= vh + 1;
+              const highEnough = step1.bottom <= vh * 0.7;
+              if (fully && highEnough) return 'go';
+              if (fully && vh < 640) return 'go';
+              if (step1.top < vh * 0.55 && step1.bottom > headerH && vh < step1.height + headerH + 24) return 'go';
+              return false;
+            }
+            const visibleTop = Math.max(block.top, headerH);
+            const visibleBottom = Math.min(block.bottom, vh);
+            const visible = Math.max(0, visibleBottom - visibleTop);
+            const fits = block.height <= vh - headerH - 8;
+            if (fits && block.top >= headerH - 4 && block.bottom <= vh + 4) return 'go';
+            if (!fits && visible / block.height >= 0.92) return 'go';
+            return false;
+          };
+          const maybeStartSteps = () => {
+            if (stepsStrip.dataset.stepsDone === '1') return;
+            const state = stepsReady();
+            if (state === 'done') revealSteps(false);
+            else if (state === 'go') revealSteps(true);
+          };
+          maybeStartSteps();
+          const stepsIo = new IntersectionObserver(() => maybeStartSteps(), { threshold: [0, 0.25, 0.5, 0.75, 1] });
+          stepsIo.observe(stepsStrip);
+          window.addEventListener('scroll', maybeStartSteps, { passive: true });
+          window.addEventListener('resize', maybeStartSteps);
+          window.addEventListener('hashchange', () => requestAnimationFrame(maybeStartSteps));
+        }
+      }
 
       // 4. Contact form pills + real POST /api/contact
       let selectedUrgency = 'Marca y contenido';
