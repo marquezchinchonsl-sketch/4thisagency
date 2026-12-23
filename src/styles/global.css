@@ -1202,15 +1202,17 @@ footer.site-footer {
 
 
 /* Cómo empezamos */
-.steps-timeline { position: relative; }
-.steps-strip { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); background: var(--white); border: 1px solid var(--border); border-radius: 22px; overflow: hidden; position: relative; }
+#como-empezamos { padding-bottom: 72px; }
+#como-empezamos .sec-head { margin-bottom: 36px; }
+.steps-timeline { position: relative; --step-gap: 44px; }
+.steps-strip { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--step-gap); background: transparent; border: 0; border-radius: 0; overflow: visible; position: relative; }
 .step-line {
   position: absolute;
-  left: 47px;
-  right: calc(33.333% - 47px);
-  top: 44px;
+  left: 17px;
+  right: calc((100% - 2 * var(--step-gap)) / 3 - 17px);
+  top: 16px;
   height: 2px;
-  background: var(--border);
+  background: transparent;
   z-index: 1;
   pointer-events: none;
 }
@@ -1222,8 +1224,9 @@ footer.site-footer {
   transform: scaleX(1);
   transform-origin: left center;
 }
-.step-item { position: relative; z-index: 2; padding: 28px 30px; display: flex; flex-direction: column; gap: 8px; background: transparent; }
-.step-item + .step-item { border-left: 1px solid var(--border); }
+.step-vline { display: none; }
+.step-item { position: relative; z-index: 2; padding: 0; display: flex; flex-direction: column; gap: 8px; background: transparent; }
+.step-item + .step-item { border: 0; }
 .step-num { position: relative; z-index: 3; display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; background: var(--cobalt); color: var(--white); font-size: 12px; font-weight: 700; }
 .step-title { font-size: 19px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); margin-top: 6px; }
 .step-desc { font-size: 15px; color: var(--muted); line-height: 1.55; }
@@ -1231,8 +1234,12 @@ html.js .steps-timeline.will-animate:not(.is-drawn) .step-line-fill {
   transform: scaleX(0);
 }
 html.js .steps-timeline.will-animate.is-drawn .step-line-fill {
-  transform: scaleX(1);
-  transition: transform 0.7s ease;
+  animation: stepLineH 3.5s ease-in-out forwards;
+}
+@keyframes stepLineH {
+  0%, 20% { transform: scaleX(0); }
+  40%, 60% { transform: scaleX(0.5); }
+  80%, 100% { transform: scaleX(1); }
 }
 html.js .steps-timeline.will-animate:not(.is-drawn) .step-item {
   opacity: 0;
@@ -1241,43 +1248,54 @@ html.js .steps-timeline.will-animate:not(.is-drawn) .step-item {
 html.js .steps-timeline.will-animate.is-drawn .step-item {
   opacity: 1;
   transform: none;
-  transition: opacity 0.4s ease, transform 0.4s ease;
+  transition: opacity 0.7s ease, transform 0.7s ease;
 }
-html.js .steps-timeline.will-animate.is-drawn .step-item:nth-child(1) { transition-delay: 0.15s; }
-html.js .steps-timeline.will-animate.is-drawn .step-item:nth-child(2) { transition-delay: 0.55s; }
-html.js .steps-timeline.will-animate.is-drawn .step-item:nth-child(3) { transition-delay: 0.95s; }
+html.js .steps-timeline.will-animate.is-drawn .step-item:nth-child(1) { transition-delay: 0s; }
+html.js .steps-timeline.will-animate.is-drawn .step-item:nth-child(2) { transition-delay: 1.4s; }
+html.js .steps-timeline.will-animate.is-drawn .step-item:nth-child(3) { transition-delay: 2.8s; }
 
 .field-group textarea { width: 100%; background: var(--dark); border: 1px solid var(--dark-line); border-radius: 12px; padding: 13px 15px; color: var(--white); font-family: inherit; font-size: 14px; line-height: 1.5; outline: none; resize: vertical; min-height: 72px; }
 .field-group textarea:focus { border-color: var(--blue-dark); }
 .field-group textarea::placeholder, .field-group input::placeholder { color: #8E929B; }
 
 @media (max-width: 960px) {
-  .steps-strip { grid-template-columns: 1fr; }
-  .step-item { padding: 22px 22px 22px 68px; }
-  .step-item + .step-item { border-left: none; border-top: 1px solid var(--border); }
-  .step-num { position: absolute; left: 22px; top: 22px; z-index: 3; }
+  #como-empezamos { padding-bottom: 56px; }
+  #como-empezamos .sec-head { margin-bottom: 28px; }
+  .steps-strip { grid-template-columns: 1fr; gap: 28px; }
+  .step-item { display: grid; grid-template-columns: 34px 1fr; column-gap: 16px; row-gap: 6px; padding: 0; }
+  .step-item + .step-item { border: 0; }
+  .step-num { position: relative; left: auto; top: auto; grid-column: 1; grid-row: 1 / span 2; z-index: 3; }
+  .step-title, .step-desc { grid-column: 2; }
+  .step-title { margin-top: 4px; }
   .step-line { display: none; }
-  .step-item:not(:last-child)::after {
+  .step-vline { display: block; position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+  html:not(.js) .step-vline { display: none; }
+  html:not(.js) .step-item:not(:last-child)::after {
     content: "";
     position: absolute;
-    left: 38px;
-    top: 56px;
-    bottom: -23px;
+    left: 16px;
+    top: 34px;
+    bottom: -28px;
     width: 2px;
     background: var(--cobalt);
     z-index: 1;
+  }
+  .step-vline-seg {
+    position: absolute;
+    width: 2px;
+    background: var(--cobalt);
     transform: scaleY(1);
     transform-origin: top center;
   }
-  html.js .steps-timeline.will-animate:not(.is-drawn) .step-item:not(:last-child)::after {
+  html.js .steps-timeline.will-animate:not(.is-drawn) .step-vline-seg {
     transform: scaleY(0);
   }
-  html.js .steps-timeline.will-animate.is-drawn .step-item:not(:last-child)::after {
+  html.js .steps-timeline.will-animate.is-drawn .step-vline-seg {
     transform: scaleY(1);
-    transition: transform 0.45s ease;
+    transition: transform 0.7s ease-in-out;
   }
-  html.js .steps-timeline.will-animate.is-drawn .step-item:nth-child(1)::after { transition-delay: 0.35s; }
-  html.js .steps-timeline.will-animate.is-drawn .step-item:nth-child(2)::after { transition-delay: 0.75s; }
+  html.js .steps-timeline.will-animate.is-drawn .step-vline-seg:nth-child(1) { transition-delay: 0.7s; }
+  html.js .steps-timeline.will-animate.is-drawn .step-vline-seg:nth-child(2) { transition-delay: 2.1s; }
 }
 
 /* Reduced motion */
@@ -1304,9 +1322,10 @@ html.js .steps-timeline.will-animate.is-drawn .step-item:nth-child(3) { transiti
   }
   html.js .steps-timeline.will-animate .step-item,
   html.js .steps-timeline.will-animate .step-line-fill,
-  html.js .steps-timeline.will-animate .step-item::after {
+  html.js .steps-timeline.will-animate .step-vline-seg {
     opacity: 1 !important;
     transform: none !important;
+    animation: none !important;
   }
   * {
     transition-duration: 0.01ms !important;

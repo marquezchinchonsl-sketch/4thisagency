@@ -308,6 +308,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
         </div>
         <div class="steps-timeline" id="stepsStrip">
           <div class="step-line" aria-hidden="true"><span class="step-line-fill"></span></div>
+          <div class="step-vline" aria-hidden="true"><span class="step-vline-seg"></span><span class="step-vline-seg"></span></div>
           <ol class="steps-strip">
             <li class="step-item">
               <span class="step-num">01</span>
@@ -726,19 +727,87 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
       // 4. Three steps timeline, once
       const stepsStrip = document.getElementById('stepsStrip');
       if (stepsStrip) {
+        const stepNums = () => [...stepsStrip.querySelectorAll('.step-num')];
+        const offsetInStrip = (el) => {
+          let top = 0;
+          let left = 0;
+          let node = el;
+          while (node && node !== stepsStrip) {
+            top += node.offsetTop;
+            left += node.offsetLeft;
+            node = node.offsetParent;
+          }
+          return { top, left, width: el.offsetWidth, height: el.offsetHeight };
+        };
+        const placeStepLines = () => {
+          const nums = stepNums();
+          const segs = [...stepsStrip.querySelectorAll('.step-vline-seg')];
+          segs.forEach((seg, i) => {
+            const a = nums[i] ? offsetInStrip(nums[i]) : null;
+            const b = nums[i + 1] ? offsetInStrip(nums[i + 1]) : null;
+            if (!a || !b) return;
+            seg.style.left = `${a.left + a.width / 2 - 1}px`;
+            seg.style.top = `${a.top + a.height}px`;
+            seg.style.height = `${Math.max(0, b.top - (a.top + a.height))}px`;
+          });
+        };
+        placeStepLines();
+        window.addEventListener('resize', placeStepLines);
+
+        const revealSteps = (animate) => {
+          if (stepsStrip.dataset.stepsDone === '1') return;
+          stepsStrip.dataset.stepsDone = '1';
+          placeStepLines();
+          if (!animate) {
+            stepsStrip.classList.remove('will-animate');
+            stepsStrip.classList.add('is-drawn');
+            return;
+          }
+          stepsStrip.classList.add('will-animate');
+          requestAnimationFrame(() => stepsStrip.classList.add('is-drawn'));
+        };
+
         if (reducedMotion) {
-          stepsStrip.classList.add('is-drawn');
+          revealSteps(false);
         } else {
           stepsStrip.classList.add('will-animate');
-          const stepsIo = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                stepsStrip.classList.add('is-drawn');
-                stepsIo.disconnect();
-              }
-            });
-          }, { threshold: 0.35 });
+          const stepsMobile = () => window.matchMedia('(max-width: 960px)').matches;
+          const stepsReady = () => {
+            const headerH = document.querySelector('.site-header')?.getBoundingClientRect().height || 76;
+            const vh = window.innerHeight;
+            const block = stepsStrip.getBoundingClientRect();
+            if (block.bottom <= headerH + 8) return 'done';
+            if (block.top < headerH - 8 && block.bottom > headerH) return 'done';
+            if (stepsMobile()) {
+              const step1 = stepsStrip.querySelector('.step-item')?.getBoundingClientRect();
+              if (!step1) return false;
+              const fully = step1.top >= headerH - 1 && step1.bottom <= vh + 1;
+              const highEnough = step1.bottom <= vh * 0.7;
+              if (fully && highEnough) return 'go';
+              if (fully && vh < 640) return 'go';
+              if (step1.top < vh * 0.55 && step1.bottom > headerH && vh < step1.height + headerH + 24) return 'go';
+              return false;
+            }
+            const visibleTop = Math.max(block.top, headerH);
+            const visibleBottom = Math.min(block.bottom, vh);
+            const visible = Math.max(0, visibleBottom - visibleTop);
+            const fits = block.height <= vh - headerH - 8;
+            if (fits && block.top >= headerH - 4 && block.bottom <= vh + 4) return 'go';
+            if (!fits && visible / block.height >= 0.92) return 'go';
+            return false;
+          };
+          const maybeStartSteps = () => {
+            if (stepsStrip.dataset.stepsDone === '1') return;
+            const state = stepsReady();
+            if (state === 'done') revealSteps(false);
+            else if (state === 'go') revealSteps(true);
+          };
+          maybeStartSteps();
+          const stepsIo = new IntersectionObserver(() => maybeStartSteps(), { threshold: [0, 0.25, 0.5, 0.75, 1] });
           stepsIo.observe(stepsStrip);
+          window.addEventListener('scroll', maybeStartSteps, { passive: true });
+          window.addEventListener('resize', maybeStartSteps);
+          window.addEventListener('hashchange', () => requestAnimationFrame(maybeStartSteps));
         }
       }
 
