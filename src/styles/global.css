@@ -1196,8 +1196,15 @@ footer.site-footer {
 
 
 /* Cómo empezamos */
-#como-empezamos { padding-bottom: 84px; }
+:root { --block-gap: 56px; }
+#que-hacemos { padding-bottom: calc(var(--block-gap) / 2); }
+#como-empezamos { padding-top: calc(var(--block-gap) / 2); padding-bottom: calc(var(--block-gap) / 2); }
+#proyectos { padding-top: calc(var(--block-gap) / 2); padding-bottom: calc(var(--block-gap) / 2); }
+#quienes-somos { padding-top: calc(var(--block-gap) / 2); padding-bottom: 84px; }
 #como-empezamos .sec-head { margin-bottom: 36px; }
+@media (min-width: 961px) {
+  :root { --block-gap: clamp(96px, calc(84px + (100vh - 671px) / 4), 168px); }
+}
 .steps-timeline { position: relative; --step-gap: 44px; }
 .steps-strip { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--step-gap); background: transparent; border: 0; border-radius: 0; overflow: visible; position: relative; }
 .step-line {
@@ -1253,8 +1260,8 @@ html.js .steps-timeline.will-animate.is-drawn .step-item:nth-child(3) { transiti
 .field-group textarea::placeholder, .field-group input::placeholder { color: #8E929B; }
 
 @media (max-width: 960px) {
-  #como-empezamos { padding-bottom: 64px; }
   #como-empezamos .sec-head { margin-bottom: 28px; }
+  #quienes-somos { padding-bottom: 56px; }
   .steps-strip { grid-template-columns: 1fr; gap: 28px; }
   .step-item { display: grid; grid-template-columns: 34px 1fr; column-gap: 16px; row-gap: 6px; padding: 0; }
   .step-item + .step-item { border: 0; }
