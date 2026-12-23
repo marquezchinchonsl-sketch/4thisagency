@@ -844,8 +844,26 @@ html.services-pinned .services-layout {
   transition: opacity 0.2s ease;
 }
 .service-img.is-active { opacity: 1; }
-html:not(.js) .service-img { position: relative; opacity: 1; }
-html:not(.js) .service-img + .service-img { margin-top: 12px; }
+html:not(.js) .showcase-img-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  height: auto;
+  max-height: none;
+  aspect-ratio: auto;
+  overflow: visible;
+}
+html:not(.js) .service-img {
+  position: relative;
+  inset: auto;
+  opacity: 1;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: contain;
+  margin-top: 0;
+}
+html:not(.js) .showcase-meta .tag { display: none; }
 
 /* SECTION 5: Detrás de 4THIS */
 .team-grid {
@@ -1347,6 +1365,18 @@ html.js .steps-timeline.will-animate.is-drawn .step-item:nth-child(3) { transiti
     z-index: 4;
     background: var(--white);
   }
+  html.js .service-showcase::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: 50%;
+    width: 100vw;
+    height: 34px;
+    top: -12px;
+    transform: translateX(-50%);
+    background: var(--bg);
+    pointer-events: none;
+  }
   .showcase-meta {
     flex-direction: column;
     align-items: flex-start;
@@ -1360,6 +1390,8 @@ html.js .steps-timeline.will-animate.is-drawn .step-item:nth-child(3) { transiti
   }
   html.services-unpinned .service-showcase,
   html:not(.js) .service-showcase { position: static; }
+  html.services-unpinned .service-showcase::before,
+  html:not(.js) .service-showcase::before { display: none; }
   .team-grid { grid-template-columns: 1fr; gap: 28px; }
   .team-roles { grid-template-columns: 1fr; }
   .team-role + .team-role { border-left: none; border-top: 1px solid var(--border); }
@@ -1371,6 +1403,15 @@ html.js .steps-timeline.will-animate.is-drawn .step-item:nth-child(3) { transiti
 }
 @media (max-width: 960px) and (max-height: 619px) {
   html.js .service-showcase { position: static; }
+  html.js .service-showcase::before { display: none; }
+}
+@media (max-width: 380px) {
+  .service-item {
+    grid-template-columns: 32px 1fr;
+    gap: 8px;
+    padding-left: 10px;
+    padding-right: 10px;
+  }
 }
 
 /* Ticket táctil del estudio (#proyectos) */
