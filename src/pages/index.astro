@@ -15,124 +15,57 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
 
   <main>
     <!-- HERO · Concepto 2: El estudio por dentro -->
-    <section class="hero">
-      <div class="container">
-        <div class="hero-top">
-          <div>
-            <span class="kicker">MARKETING Y COMUNICACIÓN · IA Y AUTOMATIZACIONES · MADRID</span>
-            <h1 class="hero-h1">
-              Marketing y comunicación para <span class="serif-it cobalt">crecer.</span><br />
-              IA y automatización de procesos para <span class="serif-it cobalt">escalarlo.</span>
-            </h1>
-            <div class="hero-sub-row">
-              <p class="hero-sub">
-                Somos 4THIS, una agencia de marketing y comunicación en Madrid especializada en IA y automatizaciones. Unimos criterio creativo y sistemas propios para que tu marca crezca con orden y constancia.
-              </p>
-              <div class="hero-ctas">
-                <a class="btn-primary" href="#contacto">Hablemos de tu proyecto</a>
-                <a class="btn-link" href="#como-trabajamos">Ver cómo trabajamos</a>
-              </div>
-            </div>
-          </div>
-          <div class="hero-stamp">
-            <div class="stamp-badge">
-              <span class="stamp-stripes" aria-hidden="true"><span></span><span></span><span></span></span>
-              <span>hola! · Estudio 4this Madrid</span>
-            </div>
+    <section class="hero hero-a">
+      <div class="container hero-a-grid">
+        <div class="hero-a-copy">
+          <span class="hero-pill"><span class="dot-cobalt" aria-hidden="true"></span>MADRID · MARKETING + IA</span>
+          <h1 class="hero-a-h1">
+            <span class="h1-line">Marketing y comunicación para <span class="serif-it cobalt">crecer.</span></span>
+            <span class="h1-line">IA y automatización de procesos para <span class="serif-it cobalt">escalarlo.</span></span>
+          </h1>
+          <p class="hero-a-sub">Agencia de marketing y comunicación especializada en IA y automatizaciones.</p>
+          <div class="hero-a-ctas">
+            <a class="btn-primary" href="#contacto">Hablemos de tu proyecto <span aria-hidden="true">→</span></a>
+            <a class="btn-pill" href="#como-trabajamos">Ver cómo trabajamos</a>
           </div>
         </div>
 
-        <!-- Escenario Interactivo Protagonista -->
-        <div class="studio-stage" id="estudioStage">
-          <div class="stage-bar">
-            <div class="stage-side">
-              <span class="dot-cobalt" aria-hidden="true"></span>
-              <span>Lucía · Dirección creativa y marca</span>
-            </div>
-            <div class="stage-side ai-pill">
-              <span class="dot-blue" aria-hidden="true"></span>
-              <span>Adrián · IA y automatizaciones</span>
-            </div>
+        <div class="studio-stage studio-frame" id="estudioStage">
+          <div class="frame-bar">
+            <span>4THIS STUDIO · MADRID</span>
+            <span class="frame-live"><span class="dot-cobalt" aria-hidden="true"></span>EN ACTIVO</span>
           </div>
 
           <div class="stage-canvas">
-            <img
-              class="stage-img"
-              src="/assets/estudio-lucia-adrian-3d.webp"
-              alt="Estudio 4THIS en Madrid: Lucía y Adrián en su mesa de trabajo 3D mate editorial"
-              width="1280"
-              height="720"
-              fetchpriority="high"
-              decoding="async"
-            />
-
+            <img class="stage-img" src="/assets/estudio-lucia-adrian-3d.webp" alt="Estudio 4THIS en Madrid: Lucía y Adrián en su mesa de trabajo 3D mate editorial" width="1280" height="720" fetchpriority="high" decoding="async" />
             <div class="ai-pulse-bar" aria-hidden="true"><div class="ai-pulse-fill"></div></div>
-            <div class="ai-status-toast" id="aiToast" role="status" aria-live="polite">
-              <span class="dot-blue" aria-hidden="true"></span>
-              <span id="aiToastText">Flujo IA activo · ordenando piezas…</span>
-            </div>
+            <div class="ai-status-toast" id="aiToast" role="status" aria-live="polite"><span class="dot-blue" aria-hidden="true"></span><span id="aiToastText">Flujo IA activo · ordenando piezas…</span></div>
+            <div class="clean-stamp" id="cleanStamp" aria-live="polite"><span aria-hidden="true">✓</span><span>Flujo completado · Listo para publicar</span></div>
 
-            <div class="clean-stamp" id="cleanStamp" aria-live="polite">
-              <span aria-hidden="true">✓</span>
-              <span>Flujo completado · Listo para publicar</span>
-            </div>
+            <div class="chaos-card chaos-1" id="chaos1"><div class="chaos-title">Informes manuales</div><div class="chaos-meta">Datos dispersos cada lunes</div></div>
+            <div class="chaos-card chaos-2" id="chaos2"><div class="chaos-title">Calendario sin orden</div><div class="chaos-meta">Entregas y fechas por coordinar</div></div>
+            <div class="chaos-card chaos-3" id="chaos3"><div class="chaos-title">Revisiones por correo</div><div class="chaos-meta">Múltiples versiones repartidas</div></div>
 
-            <!-- 3 tareas operativas antes del flujo -->
-            <div class="chaos-card chaos-1" id="chaos1">
-              <span class="chaos-tag">Tarea repetitiva</span>
-              <div class="chaos-title">Informes manuales</div>
-              <div class="chaos-meta">Datos dispersos cada lunes</div>
-            </div>
-
-            <div class="chaos-card chaos-2" id="chaos2">
-              <span class="chaos-tag">Planificación</span>
-              <div class="chaos-title">Calendario sin orden</div>
-              <div class="chaos-meta">Entregas y fechas por coordinar</div>
-            </div>
-
-            <div class="chaos-card chaos-3" id="chaos3">
-              <span class="chaos-tag">Coordinación</span>
-              <div class="chaos-title">Revisiones por correo</div>
-              <div class="chaos-meta">Múltiples versiones repartidas</div>
-            </div>
-
-            <!-- Piezas reales limpias de 4THIS que emergen tras pulsar -->
             <div class="clean-tray" aria-label="Piezas reales 4THIS listas para publicar">
-              <div class="clean-piece">
-                <img src="/assets/hola-a.webp" alt="Pieza real 4THIS hola!" width="540" height="675" loading="lazy" decoding="async" />
-                <div class="clean-piece-cap"><span>hola! · IG</span><span class="ok">OK</span></div>
-              </div>
-              <div class="clean-piece">
-                <img src="/assets/ref2-s1.webp" alt="Carrusel editorial real 4THIS" width="540" height="675" loading="lazy" decoding="async" />
-                <div class="clean-piece-cap"><span>Carrusel editorial</span><span class="ok">OK</span></div>
-              </div>
-              <div class="clean-piece">
-                <img src="/assets/ref2-s4.webp" alt="Calendario editorial 4THIS" width="540" height="675" loading="lazy" decoding="async" />
-                <div class="clean-piece-cap"><span>Calendario</span><span class="ok">OK</span></div>
-              </div>
+              <div class="clean-piece"><img src="/assets/hola-a.webp" alt="Pieza real 4THIS hola!" width="540" height="675" loading="lazy" decoding="async" /><div class="clean-piece-cap"><span>hola! · IG</span><span class="ok">OK</span></div></div>
+              <div class="clean-piece"><img src="/assets/ref2-s1.webp" alt="Carrusel editorial real 4THIS" width="540" height="675" loading="lazy" decoding="async" /><div class="clean-piece-cap"><span>Carrusel</span><span class="ok">OK</span></div></div>
+              <div class="clean-piece"><img src="/assets/ref2-s4.webp" alt="Calendario editorial 4THIS" width="540" height="675" loading="lazy" decoding="async" /><div class="clean-piece-cap"><span>Calendario</span><span class="ok">OK</span></div></div>
             </div>
 
-            <!-- Contador de automatizaciones -->
-            <div class="trash-bin" id="trashBin" aria-live="polite">
-              <span aria-hidden="true">✓</span>
-              <span id="trashCount">Automatizadas · 0</span>
+            <div class="trash-bin" id="trashBin" aria-live="polite"><span aria-hidden="true">✓</span><span id="trashCount">Automatizadas · 0</span></div>
+          </div>
+
+          <div class="frame-dock">
+            <p class="dock-hint" id="dockHint">Pulsa para activar el flujo de IA y transformar tareas repetitivas en piezas listas.</p>
+            <div class="dock-center">
+              <button type="button" class="btn-reset" id="btnReset">Ver de nuevo</button>
+              <button type="button" class="btn-activar-flujo" id="btnActivarFlujo"><span id="btnLabel">ACTIVAR FLUJO IA</span></button>
             </div>
           </div>
 
-          <!-- Botón físico azul cobalto ACTIVAR FLUJO IA -->
-          <div class="button-dock">
-            <div class="dock-left">
-              <div class="dock-label">Prueba cómo trabaja nuestro estudio</div>
-              <div class="dock-hint" id="dockHint">Pulsa para activar el flujo de IA y transformar tareas repetitivas en piezas listas.</div>
-            </div>
-            <div class="dock-center">
-              <button type="button" class="btn-activar-flujo" id="btnActivarFlujo">
-                <span id="btnLabel">ACTIVAR FLUJO IA</span>
-              </button>
-              <button type="button" class="btn-reset" id="btnReset">
-                Ver de nuevo
-              </button>
-            </div>
+          <div class="frame-foot">
+            <span>LUCÍA &amp; ADRIÁN</span>
+            <span>CREATIVIDAD · IA Y SISTEMAS</span>
           </div>
         </div>
       </div>
