@@ -635,7 +635,8 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
       function canPinServices() {
         if (!servicesSticky || isMobileServices()) return false;
         if (window.innerHeight < 620) return false;
-        const needed = servicesSticky.scrollHeight + headerOffset();
+        const layout = servicesSticky.querySelector('.services-layout');
+        const needed = (layout ? layout.scrollHeight : servicesSticky.scrollHeight) + headerOffset();
         return window.innerHeight >= needed;
       }
 

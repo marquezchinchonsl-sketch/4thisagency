@@ -276,8 +276,9 @@ header.site-header {
 .ai-pulse-bar {
   position: absolute;
   top: 0;
+  left: 0;
   right: 0;
-  width: 50%;
+  width: 100%;
   height: 4px;
   background: transparent;
   overflow: hidden;
@@ -562,11 +563,14 @@ section[id] { scroll-margin-top: 88px; }
   display: flex;
   flex-direction: column;
   gap: 28px;
+  min-width: 0;
 }
 .pain-item {
   display: flex;
   flex-direction: column;
   gap: 12px;
+  min-width: 0;
+  max-width: 100%;
 }
 .pain-tab {
   text-align: left;
@@ -611,6 +615,8 @@ section[id] { scroll-margin-top: 88px; }
   grid-template-columns: 1fr 1fr;
   gap: 28px;
   align-content: space-between;
+  min-width: 0;
+  max-width: 100%;
 }
 .pain-grid.is-tabs {
   display: grid;
@@ -656,12 +662,14 @@ section[id] { scroll-margin-top: 88px; }
   font-size: 17px;
   color: var(--muted);
   line-height: 1.55;
+  overflow-wrap: anywhere;
 }
 .pain-4this {
   font-size: 17px;
   font-weight: 500;
   color: var(--ink);
   line-height: 1.55;
+  overflow-wrap: anywhere;
 }
 .pain-footer {
   grid-column: 1 / -1;
@@ -683,7 +691,8 @@ section[id] { scroll-margin-top: 88px; }
   font-weight: 600;
   padding: 9px 16px;
   border-radius: 999px;
-  white-space: nowrap;
+  white-space: normal;
+  max-width: 100%;
 }
 .result-chip::before {
   content: "";
@@ -744,6 +753,12 @@ section[id] { scroll-margin-top: 88px; }
 html.services-pinned .services-sticky {
   position: sticky;
   top: 88px;
+  min-height: calc(100vh - 112px);
+  display: flex;
+  align-items: center;
+}
+html.services-pinned .services-layout {
+  width: 100%;
 }
 .services-layout {
   display: grid;
@@ -766,11 +781,10 @@ html.services-pinned .services-sticky {
   gap: 18px;
   padding: 26px 16px;
   cursor: pointer;
-  transition: background 0.18s ease, padding-left 0.18s ease;
+  transition: background 0.18s ease;
 }
-.service-item:hover, .service-item.active {
+.service-item.active {
   background: var(--white);
-  padding-left: 22px;
 }
 .service-num {
   font-size: 13px;
@@ -1171,15 +1185,15 @@ footer.site-footer {
 
 /* Cómo empezamos */
 .steps-timeline { position: relative; }
-.steps-strip { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); background: var(--white); border: 1px solid var(--border); border-radius: 22px; overflow: hidden; }
+.steps-strip { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); background: var(--white); border: 1px solid var(--border); border-radius: 22px; overflow: hidden; position: relative; }
 .step-line {
   position: absolute;
-  left: calc(16.66% + 17px);
-  right: calc(16.66% + 17px);
+  left: 47px;
+  right: calc(33.333% - 47px);
   top: 44px;
   height: 2px;
   background: var(--border);
-  z-index: 3;
+  z-index: 1;
   pointer-events: none;
 }
 .step-line-fill {
@@ -1190,9 +1204,9 @@ footer.site-footer {
   transform: scaleX(1);
   transform-origin: left center;
 }
-.step-item { position: relative; z-index: 2; padding: 28px 30px; display: flex; flex-direction: column; gap: 8px; background: var(--white); }
+.step-item { position: relative; z-index: 2; padding: 28px 30px; display: flex; flex-direction: column; gap: 8px; background: transparent; }
 .step-item + .step-item { border-left: 1px solid var(--border); }
-.step-num { position: relative; z-index: 4; display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; background: var(--cobalt); color: var(--white); font-size: 12px; font-weight: 700; }
+.step-num { position: relative; z-index: 3; display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; background: var(--cobalt); color: var(--white); font-size: 12px; font-weight: 700; }
 .step-title { font-size: 19px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); margin-top: 6px; }
 .step-desc { font-size: 15px; color: var(--muted); line-height: 1.55; }
 html.js .steps-timeline.will-animate:not(.is-drawn) .step-line-fill {
@@ -1223,27 +1237,29 @@ html.js .steps-timeline.will-animate.is-drawn .step-item:nth-child(3) { transiti
   .steps-strip { grid-template-columns: 1fr; }
   .step-item { padding: 22px 22px 22px 68px; }
   .step-item + .step-item { border-left: none; border-top: 1px solid var(--border); }
-  .step-num { position: absolute; left: 22px; top: 22px; }
-  .step-line {
+  .step-num { position: absolute; left: 22px; top: 22px; z-index: 3; }
+  .step-line { display: none; }
+  .step-item:not(:last-child)::after {
+    content: "";
+    position: absolute;
     left: 38px;
-    right: auto;
-    top: 39px;
-    bottom: 39px;
+    top: 56px;
+    bottom: -23px;
     width: 2px;
-    height: auto;
+    background: var(--cobalt);
     z-index: 1;
-  }
-  .step-line-fill {
     transform: scaleY(1);
     transform-origin: top center;
   }
-  html.js .steps-timeline.will-animate:not(.is-drawn) .step-line-fill {
+  html.js .steps-timeline.will-animate:not(.is-drawn) .step-item:not(:last-child)::after {
     transform: scaleY(0);
   }
-  html.js .steps-timeline.will-animate.is-drawn .step-line-fill {
+  html.js .steps-timeline.will-animate.is-drawn .step-item:not(:last-child)::after {
     transform: scaleY(1);
-    transition: transform 0.7s ease;
+    transition: transform 0.45s ease;
   }
+  html.js .steps-timeline.will-animate.is-drawn .step-item:nth-child(1)::after { transition-delay: 0.35s; }
+  html.js .steps-timeline.will-animate.is-drawn .step-item:nth-child(2)::after { transition-delay: 0.75s; }
 }
 
 /* Reduced motion */
@@ -1269,7 +1285,8 @@ html.js .steps-timeline.will-animate.is-drawn .step-item:nth-child(3) { transiti
     transform: none !important;
   }
   html.js .steps-timeline.will-animate .step-item,
-  html.js .steps-timeline.will-animate .step-line-fill {
+  html.js .steps-timeline.will-animate .step-line-fill,
+  html.js .steps-timeline.will-animate .step-item::after {
     opacity: 1 !important;
     transform: none !important;
   }
@@ -1304,20 +1321,43 @@ html.js .steps-timeline.will-animate.is-drawn .step-item:nth-child(3) { transiti
   .ai-status-toast { display: none; }
   section.sec { padding: 56px 0; }
   .pain-panel { grid-template-columns: 1fr; padding: 24px; }
+  .pain-footer { align-items: flex-start; }
+  .btn-link { white-space: normal; }
   .contrast-head, .contrast-row { grid-template-columns: 1fr; }
   .contrast-head .col-new { border-left: none; border-top: 1px solid var(--border); }
   .contrast-new { border-left: 3.5px solid var(--cobalt); }
-  .services-layout { display: flex; flex-direction: column; gap: 20px; }
-  .service-showcase { order: -1; padding: 12px; }
-  .showcase-img-wrap { aspect-ratio: auto; height: 200px; max-height: 200px; }
+  .services-layout { display: flex; flex-direction: column; align-items: stretch; gap: 20px; }
+  .service-showcase { order: -1; padding: 12px; width: 100%; }
+  .showcase-img-wrap {
+    aspect-ratio: auto;
+    height: 248px;
+    max-height: 248px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .showcase-img-wrap img,
+  .service-img {
+    object-fit: contain;
+    object-position: center;
+  }
   html.js .service-showcase {
     position: sticky;
     top: 88px;
     z-index: 4;
     background: var(--white);
   }
-  .showcase-meta { flex-wrap: wrap; min-height: 44px; align-content: flex-start; }
-  .showcase-meta span.tag { text-align: left; }
+  .showcase-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    min-height: 46px;
+    gap: 4px;
+  }
+  .showcase-meta span.tag {
+    text-align: left;
+    min-height: 28px;
+    line-height: 1.25;
+  }
   html.services-unpinned .service-showcase,
   html:not(.js) .service-showcase { position: static; }
   .team-grid { grid-template-columns: 1fr; gap: 28px; }
@@ -1326,7 +1366,8 @@ html.js .steps-timeline.will-animate.is-drawn .step-item:nth-child(3) { transiti
   .closing-inner { grid-template-columns: 1fr; padding-top: 56px; padding-bottom: 44px; gap: 36px; }
   .contact-form { padding: 22px; }
   .legal-card { padding: 24px 20px; }
-  .btn-primary, .btn-link, .pill-choice { white-space: nowrap; }
+  .btn-primary, .pill-choice { white-space: nowrap; }
+  .btn-link { white-space: normal; }
 }
 @media (max-width: 960px) and (max-height: 619px) {
   html.js .service-showcase { position: static; }
