@@ -1630,11 +1630,11 @@ html.js .steps-timeline.will-animate.is-drawn .step-item:nth-child(3) { transiti
 
 /* Hero: reinicio suave entre vueltas */
 .studio-frame .trash-bin { transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.45s ease; }
-.studio-frame.is-resetting .clean-piece,
-.studio-frame.is-resetting .clean-stamp,
+.studio-frame.is-resetting .clean-tray .clean-piece,
+.studio-frame.is-resetting .stage-canvas .clean-stamp,
 .studio-frame.is-resetting .trash-bin {
   opacity: 0;
-  transition: opacity 0.45s ease;
+  transition: opacity 0.32s ease 0s;
 }
 .studio-frame.is-resetting .chaos-card {
   opacity: 0;
@@ -1642,7 +1642,11 @@ html.js .steps-timeline.will-animate.is-drawn .step-item:nth-child(3) { transiti
 }
 .studio-frame.is-reset-in .chaos-card {
   opacity: 1;
-  transition: opacity 0.35s ease;
+  animation: heroCardIn 0.32s ease both;
+}
+@keyframes heroCardIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 .studio-frame.is-resetting .ai-pulse-fill {
   opacity: 0;
