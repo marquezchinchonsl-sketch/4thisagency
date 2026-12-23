@@ -919,17 +919,6 @@ html:not(.js) .showcase-meta .tag { display: none; }
   color: var(--cream);
   position: relative;
 }
-.cobalt-stripe-band {
-  height: 10px;
-  width: 100%;
-  background: repeating-linear-gradient(
-    90deg,
-    var(--cobalt) 0px,
-    var(--cobalt) 18px,
-    var(--dark) 18px,
-    var(--dark) 26px
-  );
-}
 .closing-inner {
   padding-top: 88px;
   padding-bottom: 64px;
@@ -1203,7 +1192,7 @@ footer.site-footer {
 
 
 /* Cómo empezamos */
-#como-empezamos { padding-bottom: 72px; }
+#como-empezamos { padding-bottom: 84px; }
 #como-empezamos .sec-head { margin-bottom: 36px; }
 .steps-timeline { position: relative; --step-gap: 44px; }
 .steps-strip { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--step-gap); background: transparent; border: 0; border-radius: 0; overflow: visible; position: relative; }
@@ -1260,7 +1249,7 @@ html.js .steps-timeline.will-animate.is-drawn .step-item:nth-child(3) { transiti
 .field-group textarea::placeholder, .field-group input::placeholder { color: #8E929B; }
 
 @media (max-width: 960px) {
-  #como-empezamos { padding-bottom: 56px; }
+  #como-empezamos { padding-bottom: 64px; }
   #como-empezamos .sec-head { margin-bottom: 28px; }
   .steps-strip { grid-template-columns: 1fr; gap: 28px; }
   .step-item { display: grid; grid-template-columns: 34px 1fr; column-gap: 16px; row-gap: 6px; padding: 0; }
