@@ -914,7 +914,8 @@ section.sec { padding: 84px 0; }
   );
 }
 .closing-inner {
-  padding: 88px 0 64px;
+  padding-top: 88px;
+  padding-bottom: 64px;
   display: grid;
   grid-template-columns: 1fr 1.05fr;
   gap: 56px;
@@ -1261,7 +1262,7 @@ footer.site-footer {
   .team-grid { grid-template-columns: 1fr; gap: 28px; }
   .team-roles { grid-template-columns: 1fr; }
   .team-role + .team-role { border-left: none; border-top: 1px solid var(--border); }
-  .closing-inner { grid-template-columns: 1fr; padding: 56px 0 44px; gap: 36px; }
+  .closing-inner { grid-template-columns: 1fr; padding-top: 56px; padding-bottom: 44px; gap: 36px; }
   .contact-form { padding: 22px; }
   .legal-card { padding: 24px 20px; }
   .btn-primary, .btn-link, .pill-choice, .btn-activar-flujo, .btn-reset { white-space: nowrap; }
@@ -1466,4 +1467,11 @@ footer.site-footer {
   .studio-frame .chaos-card { max-width: 47%; padding: 5px 7px; }
   .studio-frame .chaos-title { font-size: 9.5px; }
   .studio-frame .chaos-meta { font-size: 8px; }
+}
+
+/* Hero móvil activado: la píldora no tapa las piezas */
+@media (max-width: 960px) {
+  .studio-frame.is-clean .clean-tray {
+    bottom: 42px;
+  }
 }
